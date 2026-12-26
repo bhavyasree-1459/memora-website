@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anniversary Memory Studio — Memora</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="create-page" data-occasion="Anniversary">
+  <div class="create-shell">
+    <header class="occasion-header">
+      <a href="index.html" class="brand" aria-label="Memora home">MEMORA</a>
+      <a href="create.html" class="back-home-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <main class="create-main">
+      <div class="create-intro">
+        <p class="section-eyebrow">Anniversary Studio</p>
+        <h1 class="create-page-title">Craft an anniversary keepsake <span class="title-accent">worth revisiting.</span></h1>
+        <p class="create-page-subtitle">Choose a theme, upload a favourite photo, and write your message. Your photo stays privately in your browser.</p>
+      </div>
+
+      <div class="create-workspace">
+        <div class="create-controls">
+          <section class="studio-panel" aria-labelledby="step-theme-heading">
+            <h2 id="step-theme-heading" class="studio-panel-title">1. Choose a Theme</h2>
+            <div id="theme-grid" class="theme-grid" role="radiogroup" aria-label="Anniversary themes"></div>
+          </section>
+
+          <section class="studio-panel" aria-labelledby="step-details-heading">
+            <h2 id="step-details-heading" class="studio-panel-title">2. Personalise Your Greeting</h2>
+
+            <div class="field-group">
+              <label for="recipient-name" class="field-label">Names / Recipient</label>
+              <input id="recipient-name" class="field-input" type="text" maxlength="80" placeholder="e.g. Meera &amp; Kabir" autocomplete="off">
+            </div>
+
+            <div class="field-group">
+              <label for="photo-upload" class="field-label">Upload Photo <span class="field-hint">(stays in your browser)</span></label>
+              <div class="upload-row">
+                <label for="photo-upload" class="btn-secondary upload-trigger">Choose Photo</label>
+                <input id="photo-upload" class="sr-only-input" type="file" accept="image/*">
+                <span id="photo-file-name" class="upload-file-name">No photo chosen</span>
+                <button type="button" id="clear-photo-btn" class="clear-photo-btn" hidden>Remove</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="greeting-message" class="field-label">Short Message</label>
+              <textarea id="greeting-message" class="field-textarea" rows="4" maxlength="280" placeholder="Write something warm they will always remember..."></textarea>
+            </div>
+          </section>
+        </div>
+
+        <aside class="create-preview-col" aria-label="Live greeting preview">
+          <div class="preview-card-shell">
+            <div class="preview-header-row">
+              <span class="preview-label">Live Preview</span>
+              <span id="preview-meta" class="preview-meta">Anniversary · Champagne Candlelight</span>
+            </div>
+            <div class="preview-canvas-wrap">
+              <canvas id="greeting-canvas" width="1200" height="1500"></canvas>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="download-png-btn" class="btn-primary download-btn">Download Image</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/create.js"></script>
+</body>
+</html>
