@@ -322,7 +322,9 @@
   var clearPhotoBtn = document.getElementById('clear-photo-btn');
   var messageInput = document.getElementById('greeting-message');
   var previewMeta = document.getElementById('preview-meta');
+  var sendBtn = document.getElementById('send-surprise-btn');
   var downloadBtn = document.getElementById('download-png-btn');
+  var shareStatus = document.getElementById('share-status');
 
   function getSelectedTheme() {
     var list = THEMES_BY_OCCASION[state.occasion] || THEMES_BY_OCCASION.Birthday;
@@ -752,17 +754,78 @@
     });
   }
 
+  function getPngFilename() {
+    var safeName = (state.name.trim() || 'memory')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    return 'memora-' + state.occasion.toLowerCase() + '-' + (safeName || 'card') + '.png';
+  }
+
+  function downloadCanvasPng() {
+    if (!canvas) return;
+    renderMainGreeting();
+    var link = document.createElement('a');
+    link.download = getPngFilename();
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  function showFallbackSavedMessage() {
+    downloadCanvasPng();
+    if (shareStatus) {
+      shareStatus.textContent = 'Image saved. Attach it in WhatsApp to send.';
+    }
+  }
+
+  if (sendBtn && canvas) {
+    sendBtn.addEventListener('click', function () {
+      if (shareStatus) shareStatus.textContent = '';
+      renderMainGreeting();
+
+      if (!canvas.toBlob || !navigator.share) {
+        showFallbackSavedMessage();
+        return;
+      }
+
+      canvas.toBlob(function (blob) {
+        if (!blob) {
+          showFallbackSavedMessage();
+          return;
+        }
+
+        var file;
+        try {
+          file = new File([blob], getPngFilename(), { type: 'image/png' });
+        } catch (err) {
+          showFallbackSavedMessage();
+          return;
+        }
+
+        if (!navigator.canShare || !navigator.canShare({ files: [file] })) {
+          showFallbackSavedMessage();
+          return;
+        }
+
+        var shareText = state.message.trim() || OCCASION_HEADLINES[state.occasion] || 'A Memora surprise for you';
+        navigator
+          .share({
+            files: [file],
+            title: 'Memora — ' + state.occasion + ' Surprise',
+            text: shareText,
+          })
+          .catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            showFallbackSavedMessage();
+          });
+      }, 'image/png');
+    });
+  }
+
   if (downloadBtn && canvas) {
     downloadBtn.addEventListener('click', function () {
-      renderMainGreeting();
-      var safeName = (state.name.trim() || 'memory')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
-      var link = document.createElement('a');
-      link.download = 'memora-' + state.occasion.toLowerCase() + '-' + (safeName || 'card') + '.png';
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      if (shareStatus) shareStatus.textContent = '';
+      downloadCanvasPng();
     });
   }
 
