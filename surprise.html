@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Birthday Surprise — Memora</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="surprise-page" data-theme="butterfly-garden">
+  <div class="surprise-shell">
+    <header class="occasion-header">
+      <a href="index.html" class="brand" aria-label="Memora home">MEMORA</a>
+      <a href="birthday.html" class="back-home-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/>
+          <path d="M12 19l-7-7 7-7"/>
+        </svg>
+        <span>Back</span>
+      </a>
+    </header>
+
+    <main class="surprise-main">
+      <!-- Interactive 3-item stage -->
+      <section id="surprise-stage-section" class="surprise-stage-section" aria-labelledby="surprise-heading">
+        <div class="surprise-top-bar">
+          <span id="surprise-theme-label" class="section-eyebrow">Butterfly Garden</span>
+          <div id="wish-counter" class="wish-counter" aria-live="polite">0/3</div>
+        </div>
+
+        <h1 id="surprise-heading" class="surprise-title">A surprise awaits <span id="surprise-recipient-inline" class="title-accent">you.</span></h1>
+        <p id="surprise-instruction" class="surprise-instruction">Tap each glowing butterfly to reveal a birthday wish.</p>
+
+        <div id="interactive-stage" class="interactive-stage"></div>
+
+        <div id="wish-reveal-box" class="wish-reveal-box" aria-live="polite">
+          <p id="wish-reveal-text" class="wish-reveal-text">Select any of the three items above to begin.</p>
+        </div>
+      </section>
+
+      <!-- Butterfly Garden dedicated experience -->
+      <section id="butterfly-garden-experience" class="garden-experience" hidden aria-label="Butterfly Garden surprise">
+        <div class="garden-backdrop" aria-hidden="true"></div>
+        <div class="garden-vignette" aria-hidden="true"></div>
+
+        <div class="garden-hud">
+          <div class="surprise-top-bar">
+            <span class="section-eyebrow">Butterfly Garden</span>
+            <div id="garden-counter" class="wish-counter" aria-live="polite">0/3 collected</div>
+          </div>
+          <p id="garden-prompt" class="garden-prompt">Click the butterflies to collect them</p>
+        </div>
+
+        <div id="garden-flight-area" class="garden-flight-area"></div>
+
+        <div id="garden-jar-wrap" class="garden-jar-wrap" aria-label="Glass jar for collected butterflies">
+          <div class="glass-jar">
+            <div class="jar-rim" aria-hidden="true"></div>
+            <div class="jar-body">
+              <div class="jar-shine" aria-hidden="true"></div>
+              <div id="jar-butterflies" class="jar-butterflies"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="garden-wish-modal" class="garden-wish-modal" role="dialog" aria-modal="true" aria-labelledby="garden-modal-title" hidden>
+          <div class="garden-wish-dialog">
+            <p id="garden-modal-title" class="section-eyebrow">Butterfly Wish</p>
+            <p id="garden-modal-message" class="garden-modal-message"></p>
+            <button type="button" id="garden-modal-close" class="btn-primary garden-collect-btn">Collect Butterfly</button>
+          </div>
+        </div>
+
+        <div id="garden-card-overlay" class="garden-card-overlay" hidden>
+          <div id="garden-card-3d" class="surprise-card-3d">
+            <div class="surprise-card-inside">
+              <div class="surprise-card-inside-inner">
+                <div class="surprise-card-brand">MEMORA</div>
+                <div class="surprise-photo-frame">
+                  <img id="garden-photo-img" alt="Birthday keepsake photo" hidden>
+                  <div id="garden-photo-placeholder" class="surprise-photo-placeholder">
+                    <span id="garden-monogram">M</span>
+                  </div>
+                </div>
+                <h2 id="garden-card-name" class="surprise-card-name">Someone Special</h2>
+                <p id="garden-card-message" class="surprise-card-message"></p>
+              </div>
+            </div>
+
+            <div class="surprise-card-cover" aria-hidden="true">
+              <div class="surprise-cover-crest">
+                <div class="surprise-cover-brand">MEMORA</div>
+                <div class="surprise-cover-heading">Made with love,<br>just for you</div>
+                <div class="surprise-cover-sub">BUTTERFLY GARDEN</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surprise-replay-row">
+            <button type="button" id="garden-replay-btn" class="btn-secondary surprise-replay-btn">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shared Cinematic Scene Experience (Balloon of Wishes / Treasure / Gift of Memories) -->
+      <section id="scene-experience" class="scene-experience" hidden aria-label="Birthday surprise scene">
+        <div class="scene-backdrop" aria-hidden="true"></div>
+        <div class="scene-vignette" aria-hidden="true"></div>
+
+        <div class="garden-hud">
+          <div class="surprise-top-bar">
+            <span id="scene-theme-label" class="section-eyebrow">Balloon of Wishes</span>
+            <div id="scene-counter" class="wish-counter" aria-live="polite">0/3</div>
+          </div>
+          <p id="scene-prompt" class="garden-prompt">Click each glowing star to reveal a wish</p>
+        </div>
+
+        <div id="scene-flight-area" class="scene-flight-area"></div>
+
+        <div id="scene-target-zone" class="scene-target-zone" hidden aria-hidden="true">
+          <div class="treasure-chest-visual">
+            <div class="chest-lid"></div>
+            <div class="chest-base">
+              <div class="chest-lock"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="scene-wish-modal" class="garden-wish-modal" role="dialog" aria-modal="true" aria-labelledby="scene-modal-title" hidden>
+          <div class="garden-wish-dialog">
+            <p id="scene-modal-title" class="section-eyebrow">A Memory For You</p>
+            <div id="scene-modal-photo-wrap" class="scene-modal-photo-wrap" hidden>
+              <img id="scene-modal-photo" alt="Uploaded memory photo">
+            </div>
+            <p id="scene-modal-message" class="garden-modal-message"></p>
+            <button type="button" id="scene-modal-close" class="btn-primary garden-collect-btn">Continue</button>
+          </div>
+        </div>
+
+        <div id="scene-card-overlay" class="garden-card-overlay" hidden>
+          <div id="scene-card-3d" class="surprise-card-3d">
+            <div class="surprise-card-inside">
+              <div class="surprise-card-inside-inner">
+                <div class="surprise-card-brand">MEMORA</div>
+                <div class="surprise-photo-frame">
+                  <img id="scene-photo-img" alt="Birthday keepsake photo" hidden>
+                  <div id="scene-photo-placeholder" class="surprise-photo-placeholder">
+                    <span id="scene-monogram">M</span>
+                  </div>
+                </div>
+                <h2 id="scene-card-name" class="surprise-card-name">Someone Special</h2>
+                <p id="scene-card-message" class="surprise-card-message"></p>
+              </div>
+            </div>
+
+            <div class="surprise-card-cover" aria-hidden="true">
+              <div class="surprise-cover-crest">
+                <div class="surprise-cover-brand">MEMORA</div>
+                <div class="surprise-cover-heading">Made with love,<br>just for you</div>
+                <div id="scene-cover-sub" class="surprise-cover-sub">BIRTHDAY KEEPSAKE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surprise-replay-row">
+            <button type="button" id="scene-replay-btn" class="btn-secondary surprise-replay-btn">Replay</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slow-opening keepsake card reveal -->
+      <section id="surprise-card-section" class="surprise-card-section" hidden aria-labelledby="card-reveal-name">
+        <div id="surprise-card-3d" class="surprise-card-3d">
+          <div class="surprise-card-inside">
+            <div class="surprise-card-inside-inner">
+              <div class="surprise-card-brand">MEMORA</div>
+              <div id="surprise-photo-frame" class="surprise-photo-frame">
+                <img id="surprise-photo-img" alt="Birthday keepsake photo" hidden>
+                <div id="surprise-photo-placeholder" class="surprise-photo-placeholder">
+                  <span id="surprise-monogram">M</span>
+                </div>
+              </div>
+              <h2 id="card-reveal-name" class="surprise-card-name">Someone Special</h2>
+              <p id="card-reveal-message" class="surprise-card-message"></p>
+            </div>
+          </div>
+
+          <div class="surprise-card-cover" aria-hidden="true">
+            <div class="surprise-cover-crest">
+              <div class="surprise-cover-brand">MEMORA</div>
+              <div class="surprise-cover-heading">Made with love,<br>just for you</div>
+              <div class="surprise-cover-sub">BIRTHDAY KEEPSAKE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="surprise-replay-row">
+          <button type="button" id="replay-surprise-btn" class="btn-secondary surprise-replay-btn">Replay</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/db.js"></script>
+  <script src="js/surprise.js"></script>
+</body>
+</html>
