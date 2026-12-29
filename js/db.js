@@ -61,6 +61,7 @@
     var stamped = {
       themeId: payload.themeId,
       name: payload.name,
+      friendNames: payload.friendNames || null,
       mainMessage: payload.mainMessage,
       wishes: payload.wishes,
       wishPhotos: payload.wishPhotos || ['', '', ''],
@@ -71,6 +72,7 @@
     var fallbackCopy = {
       themeId: stamped.themeId,
       name: stamped.name,
+      friendNames: stamped.friendNames,
       mainMessage: stamped.mainMessage,
       wishes: stamped.wishes,
       wishPhotos: ['', '', ''],

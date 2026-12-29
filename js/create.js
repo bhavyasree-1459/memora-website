@@ -60,13 +60,41 @@
     ],
     Anniversary: [
       {
-        id: 'champagne-candlelight',
-        name: 'Champagne Candlelight',
-        subtitle: 'Soft ivory flame & warm gold',
-        bgTop: '#332012',
-        bgMid: '#1c110a',
-        bgBottom: '#0c0704',
-        glow: 'rgba(255, 204, 128, 0.34)',
+        id: 'lanterns-of-love',
+        name: 'Lanterns of Love',
+        subtitle: 'Night beach · Three glowing sky lanterns',
+        bgTop: '#162136',
+        bgMid: '#0d1424',
+        bgBottom: '#060911',
+        glow: 'rgba(244, 188, 108, 0.34)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.42)',
+        textPrimary: '#fbf1e2',
+        textMuted: 'rgba(251, 241, 226, 0.84)',
+        pattern: 'stars',
+      },
+      {
+        id: 'messages-in-a-bottle',
+        name: 'Messages in a Bottle',
+        subtitle: 'Sunset shore · Three drifting glass bottles',
+        bgTop: '#3a2518',
+        bgMid: '#21150f',
+        bgBottom: '#0d0806',
+        glow: 'rgba(246, 196, 120, 0.34)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.42)',
+        textPrimary: '#fbf1e2',
+        textMuted: 'rgba(251, 241, 226, 0.84)',
+        pattern: 'halo',
+      },
+      {
+        id: 'pieces-of-us',
+        name: 'Pieces of Us',
+        subtitle: 'Wooden table · Three photo jigsaw pieces',
+        bgTop: '#332016',
+        bgMid: '#1e120c',
+        bgBottom: '#0d0704',
+        glow: 'rgba(244, 192, 118, 0.34)',
         accent: '#f4cf8e',
         accentSoft: 'rgba(244, 207, 142, 0.42)',
         textPrimary: '#fbf1e2',
@@ -74,162 +102,106 @@
         pattern: 'embers',
       },
       {
-        id: 'crimson-velvet',
-        name: 'Crimson Velvet',
-        subtitle: 'Deep wine & gilded filigree',
-        bgTop: '#3b1118',
-        bgMid: '#22090e',
-        bgBottom: '#0f0406',
-        glow: 'rgba(218, 108, 118, 0.28)',
-        accent: '#ecc584',
-        accentSoft: 'rgba(236, 197, 132, 0.4)',
-        textPrimary: '#fcf0f1',
-        textMuted: 'rgba(252, 240, 241, 0.82)',
-        pattern: 'halo',
-      },
-      {
-        id: 'starlit-terrace',
-        name: 'Starlit Terrace',
-        subtitle: 'Evening slate & warm starlight',
-        bgTop: '#18222e',
-        bgMid: '#0e141c',
-        bgBottom: '#070a0f',
-        glow: 'rgba(225, 190, 125, 0.26)',
-        accent: '#ebd09a',
-        accentSoft: 'rgba(235, 208, 154, 0.38)',
-        textPrimary: '#f4f5f7',
-        textMuted: 'rgba(244, 245, 247, 0.82)',
+        id: 'written-in-the-stars',
+        name: 'Written in the Stars',
+        subtitle: 'Milky Way · Two partner stars',
+        bgTop: '#131d32',
+        bgMid: '#0b1120',
+        bgBottom: '#05070e',
+        glow: 'rgba(244, 212, 142, 0.34)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.42)',
+        textPrimary: '#fbf1e2',
+        textMuted: 'rgba(251, 241, 226, 0.84)',
         pattern: 'stars',
-      },
-      {
-        id: 'ivory-pearl',
-        name: 'Ivory Pearl',
-        subtitle: 'Warm espresso & champagne mist',
-        bgTop: '#31261e',
-        bgMid: '#1d1611',
-        bgBottom: '#0d0907',
-        glow: 'rgba(242, 224, 192, 0.28)',
-        accent: '#f3dec0',
-        accentSoft: 'rgba(243, 222, 192, 0.42)',
-        textPrimary: '#fcf7ef',
-        textMuted: 'rgba(252, 247, 239, 0.82)',
-        pattern: 'petals',
       },
     ],
     Graduation: [
       {
-        id: 'obsidian-crest',
-        name: 'Obsidian Crest',
-        subtitle: 'Classic charcoal & honours gold',
-        bgTop: '#24211c',
-        bgMid: '#14120f',
-        bgBottom: '#080706',
-        glow: 'rgba(232, 186, 102, 0.3)',
+        id: 'sands-of-success',
+        name: 'Sands of Success',
+        subtitle: 'Sunlit library · Three golden hourglasses',
+        bgTop: '#2c1f14',
+        bgMid: '#19110b',
+        bgBottom: '#0a0704',
+        glow: 'rgba(242, 194, 112, 0.36)',
         accent: '#f0c472',
         accentSoft: 'rgba(240, 196, 114, 0.44)',
         textPrimary: '#faf4e8',
-        textMuted: 'rgba(250, 244, 232, 0.82)',
+        textMuted: 'rgba(250, 244, 232, 0.84)',
         pattern: 'rays',
       },
       {
-        id: 'emerald-laurel',
-        name: 'Emerald Laurel',
-        subtitle: 'Forest velvet & antique brass',
-        bgTop: '#132920',
-        bgMid: '#0b1913',
-        bgBottom: '#050b08',
-        glow: 'rgba(218, 188, 115, 0.26)',
-        accent: '#e6c67e',
-        accentSoft: 'rgba(230, 198, 126, 0.4)',
-        textPrimary: '#f2f7f4',
-        textMuted: 'rgba(242, 247, 244, 0.82)',
+        id: 'paper-planes-of-dreams',
+        name: 'Paper Planes of Dreams',
+        subtitle: 'Campus sky · Three soaring paper planes',
+        bgTop: '#2c2538',
+        bgMid: '#181422',
+        bgBottom: '#0a0810',
+        glow: 'rgba(242, 196, 122, 0.36)',
+        accent: '#f0c472',
+        accentSoft: 'rgba(240, 196, 114, 0.44)',
+        textPrimary: '#faf4e8',
+        textMuted: 'rgba(250, 244, 232, 0.84)',
         pattern: 'halo',
       },
       {
-        id: 'navy-honour',
-        name: 'Navy Honour',
-        subtitle: 'Regal midnight & gold leaf',
-        bgTop: '#142038',
-        bgMid: '#0b1221',
-        bgBottom: '#050810',
-        glow: 'rgba(235, 195, 118, 0.28)',
-        accent: '#f2cc82',
-        accentSoft: 'rgba(242, 204, 130, 0.42)',
-        textPrimary: '#f3f5fa',
-        textMuted: 'rgba(243, 245, 250, 0.82)',
-        pattern: 'stars',
+        id: 'sealed-with-pride',
+        name: 'Sealed with Pride',
+        subtitle: 'Study desk · Three wax-sealed letters',
+        bgTop: '#321c14',
+        bgMid: '#1c0f0b',
+        bgBottom: '#0b0604',
+        glow: 'rgba(236, 186, 112, 0.34)',
+        accent: '#f0c472',
+        accentSoft: 'rgba(240, 196, 114, 0.44)',
+        textPrimary: '#faf4e8',
+        textMuted: 'rgba(250, 244, 232, 0.84)',
+        pattern: 'embers',
       },
       {
-        id: 'amber-parchment',
-        name: 'Amber Parchment',
-        subtitle: 'Burnished bronze & timeless ink',
-        bgTop: '#332212',
-        bgMid: '#1d130a',
-        bgBottom: '#0c0804',
-        glow: 'rgba(242, 184, 96, 0.3)',
-        accent: '#f2c478',
-        accentSoft: 'rgba(242, 196, 120, 0.42)',
-        textPrimary: '#faf1e2',
-        textMuted: 'rgba(250, 241, 226, 0.82)',
-        pattern: 'embers',
+        id: 'moments-under-glass',
+        name: 'Moments Under Glass',
+        subtitle: 'Warm bokeh · Three keepsake glass domes',
+        bgTop: '#2a1d12',
+        bgMid: '#160f09',
+        bgBottom: '#080503',
+        glow: 'rgba(245, 198, 118, 0.36)',
+        accent: '#f0c472',
+        accentSoft: 'rgba(240, 196, 114, 0.44)',
+        textPrimary: '#faf4e8',
+        textMuted: 'rgba(250, 244, 232, 0.84)',
+        pattern: 'halo',
       },
     ],
     Friendship: [
       {
-        id: 'twilight-spark',
-        name: 'Twilight Spark',
-        subtitle: 'Dusk bronze & warm string lights',
-        bgTop: '#332018',
-        bgMid: '#1c110d',
-        bgBottom: '#0c0705',
-        glow: 'rgba(248, 188, 108, 0.34)',
-        accent: '#f5cb86',
-        accentSoft: 'rgba(245, 203, 134, 0.42)',
-        textPrimary: '#fbf2ea',
-        textMuted: 'rgba(251, 242, 234, 0.82)',
-        pattern: 'embers',
-      },
-      {
-        id: 'sunlit-sepia',
-        name: 'Sunlit Sepia',
-        subtitle: 'Vintage warmth & soft cream',
-        bgTop: '#3a291a',
-        bgMid: '#21170e',
-        bgBottom: '#0f0a06',
-        glow: 'rgba(240, 198, 132, 0.3)',
-        accent: '#f0cf95',
-        accentSoft: 'rgba(240, 207, 149, 0.4)',
-        textPrimary: '#faf1e4',
-        textMuted: 'rgba(250, 241, 228, 0.82)',
-        pattern: 'rays',
-      },
-      {
-        id: 'sage-evening',
-        name: 'Sage Evening',
-        subtitle: 'Calm moss & champagne glow',
-        bgTop: '#1d2922',
-        bgMid: '#111814',
-        bgBottom: '#080b09',
-        glow: 'rgba(232, 198, 136, 0.26)',
-        accent: '#ebd09a',
-        accentSoft: 'rgba(235, 208, 154, 0.38)',
-        textPrimary: '#f3f7f4',
-        textMuted: 'rgba(243, 247, 244, 0.82)',
+        id: 'two-peas-in-a-pod',
+        name: 'Two Peas in a Pod',
+        subtitle: 'Sunlit pea garden · Two friends inside',
+        bgTop: '#1d2d1a',
+        bgMid: '#121d10',
+        bgBottom: '#080e07',
+        glow: 'rgba(196, 224, 134, 0.34)',
+        accent: '#dce7a0',
+        accentSoft: 'rgba(220, 231, 160, 0.44)',
+        textPrimary: '#f6f8ef',
+        textMuted: 'rgba(246, 248, 239, 0.84)',
         pattern: 'petals',
       },
       {
-        id: 'fireside-bronze',
-        name: 'Fireside Bronze',
-        subtitle: 'Cozy umber & glowing embers',
-        bgTop: '#361f16',
-        bgMid: '#1e110c',
-        bgBottom: '#0d0705',
-        glow: 'rgba(245, 174, 102, 0.32)',
-        accent: '#f4c686',
-        accentSoft: 'rgba(244, 198, 134, 0.42)',
-        textPrimary: '#fbf1ea',
-        textMuted: 'rgba(251, 241, 234, 0.82)',
-        pattern: 'halo',
+        id: 'pinky-promise',
+        name: 'Pinky Promise',
+        subtitle: 'Blossom branch · Three promise charms',
+        bgTop: '#261a29',
+        bgMid: '#160f1a',
+        bgBottom: '#09060c',
+        glow: 'rgba(245, 206, 132, 0.36)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.44)',
+        textPrimary: '#fbf3f6',
+        textMuted: 'rgba(251, 243, 246, 0.84)',
+        pattern: 'stars',
       },
     ],
     Festival: [
@@ -331,6 +303,8 @@
   var wish1Input = document.getElementById('wish-1');
   var wish2Input = document.getElementById('wish-2');
   var wish3Input = document.getElementById('wish-3');
+  var friendName1Input = document.getElementById('friend-name-1');
+  var friendName2Input = document.getElementById('friend-name-2');
   var wishPhotoRows = document.querySelectorAll('.wish-photo-row');
   var wishPhotoInputs = [
     document.getElementById('wish-photo-1'),
@@ -344,9 +318,68 @@
   ];
 
   function updateWishPhotoVisibility() {
-    var show = state.themeId === 'treasure-of-memories' || state.themeId === 'gift-of-memories';
+    var show =
+      state.themeId === 'treasure-of-memories' ||
+      state.themeId === 'gift-of-memories' ||
+      state.themeId === 'sealed-with-pride' ||
+      state.themeId === 'moments-under-glass' ||
+      state.themeId === 'two-peas-in-a-pod';
     for (var i = 0; i < wishPhotoRows.length; i++) {
       wishPhotoRows[i].hidden = !show;
+    }
+    var isTwoStars = state.themeId === 'written-in-the-stars';
+    if (state.occasion === 'Friendship') {
+      var isPinky = state.themeId === 'pinky-promise';
+      var pinkyOnlyFields = document.querySelectorAll('.pinky-only-field');
+      var peaOnlyFields = document.querySelectorAll('.pea-only-field');
+      for (var pi = 0; pi < pinkyOnlyFields.length; pi++) {
+        pinkyOnlyFields[pi].hidden = !isPinky;
+      }
+      for (var pe = 0; pe < peaOnlyFields.length; pe++) {
+        peaOnlyFields[pe].hidden = isPinky;
+      }
+      var detailsHeading = document.getElementById('step-details-heading');
+      if (detailsHeading) {
+        detailsHeading.textContent = isPinky ? '2. Personalise Your Promises' : '2. Personalise Your Pod';
+      }
+      var wishLabel1 = document.getElementById('wish-label-1');
+      var wishLabel2 = document.getElementById('wish-label-2');
+      if (wishLabel1) {
+        wishLabel1.textContent = isPinky ? 'Promise 1 — Never leave' : 'First Pea (Friend 1)';
+      }
+      if (wishLabel2) {
+        wishLabel2.textContent = isPinky ? 'Promise 2 — Always support' : 'Second Pea (Friend 2)';
+      }
+      if (wish1Input) {
+        wish1Input.placeholder = isPinky
+          ? 'Write your Never leave promise message...'
+          : "Friend 1's memory or message...";
+      }
+      if (wish2Input) {
+        wish2Input.placeholder = isPinky
+          ? 'Write your Always support promise message...'
+          : "Friend 2's memory or message...";
+      }
+      if (isPinky && nameInput) {
+        state.name = nameInput.value;
+      } else if (!isPinky) {
+        var fn1 = friendName1Input ? friendName1Input.value.trim() : '';
+        var fn2 = friendName2Input ? friendName2Input.value.trim() : '';
+        state.name = fn1 && fn2 ? fn1 + ' & ' + fn2 : fn1 || fn2;
+      }
+      return;
+    }
+
+    if (wish3Input) {
+      var wish3Group = wish3Input.closest('.wish-item-group');
+      if (wish3Group) wish3Group.hidden = isTwoStars;
+      var wishGroupParent = wish3Input.closest('.field-group');
+      var wishHeading = wishGroupParent ? wishGroupParent.querySelector('.field-label') : null;
+      if (wishHeading) {
+        wishHeading.innerHTML = isTwoStars
+          ? 'Two Partner Wishes <span class="field-hint">(optional — defaults used if empty)</span>'
+          : 'Three Surprise Wishes <span class="field-hint">(optional — defaults used if empty)</span>';
+      }
     }
   }
 
@@ -381,10 +414,11 @@
 
   var bgImageCache = {};
 
-  function getBirthdayBgImage(themeId) {
+  function getThemeBgImage(themeId) {
     if (bgImageCache[themeId]) return bgImageCache[themeId];
-    var map = window.MEMORA_BIRTHDAY_BGS || {};
-    var src = map[themeId];
+    var bdayMap = window.MEMORA_BIRTHDAY_BGS || {};
+    var occMap = window.MEMORA_OCCASION_BGS || {};
+    var src = bdayMap[themeId] || occMap[themeId];
     if (!src) return null;
 
     var img = new Image();
@@ -397,7 +431,7 @@
   }
 
   function drawThemeBackdrop(targetCtx, w, h, theme) {
-    var bgImg = state.occasion === 'Birthday' && w >= 600 ? getBirthdayBgImage(theme.id) : null;
+    var bgImg = w >= 600 ? getThemeBgImage(theme.id) : null;
 
     if (bgImg && bgImg.complete && bgImg.naturalWidth > 0) {
       var iw = bgImg.naturalWidth;
@@ -713,6 +747,7 @@
     if (!themeGrid) return;
     var themes = THEMES_BY_OCCASION[state.occasion] || THEMES_BY_OCCASION.Birthday;
     themeGrid.innerHTML = '';
+    themeGrid.classList.toggle('theme-grid--single', themes.length === 1);
 
     var hasCurrent = false;
     for (var i = 0; i < themes.length; i++) {
@@ -735,7 +770,19 @@
         btn.setAttribute('aria-checked', selected ? 'true' : 'false');
 
         var thumb;
-        if (state.occasion === 'Birthday') {
+        if (
+          state.occasion === 'Birthday' ||
+          theme.id === 'lanterns-of-love' ||
+          theme.id === 'messages-in-a-bottle' ||
+          theme.id === 'pieces-of-us' ||
+          theme.id === 'written-in-the-stars' ||
+          theme.id === 'sands-of-success' ||
+          theme.id === 'paper-planes-of-dreams' ||
+          theme.id === 'sealed-with-pride' ||
+          theme.id === 'moments-under-glass' ||
+          theme.id === 'two-peas-in-a-pod' ||
+          theme.id === 'pinky-promise'
+        ) {
           thumb = document.createElement('div');
           thumb.className = 'theme-thumb-media';
 
@@ -782,6 +829,83 @@
             gEl.src = 'images/themes/gift-closed-clear.png';
             gEl.alt = '';
             thumb.appendChild(gEl);
+          } else if (theme.id === 'lanterns-of-love') {
+            bg.src = 'images/themes/anniversary-beach.jpg';
+            thumb.appendChild(bg);
+            for (var li = 1; li <= 3; li++) {
+              var lEl = document.createElement('img');
+              lEl.className = 'theme-thumb-overlay thumb-lantern-' + li;
+              lEl.src = 'images/themes/love-lantern-clear.png';
+              lEl.alt = '';
+              thumb.appendChild(lEl);
+            }
+          } else if (theme.id === 'messages-in-a-bottle') {
+            bg.src = 'images/themes/bottle-beach.jpg';
+            thumb.appendChild(bg);
+            for (var bi2 = 1; bi2 <= 3; bi2++) {
+              var botEl = document.createElement('img');
+              botEl.className = 'theme-thumb-overlay thumb-bottle-' + bi2;
+              botEl.src = 'images/themes/love-bottle-clear.png';
+              botEl.alt = '';
+              thumb.appendChild(botEl);
+            }
+          } else if (theme.id === 'pieces-of-us') {
+            bg.src = 'images/themes/puzzle-table.jpg';
+            thumb.appendChild(bg);
+          } else if (theme.id === 'written-in-the-stars') {
+            bg.src = 'images/themes/star-night.jpg';
+            thumb.appendChild(bg);
+            for (var si = 1; si <= 2; si++) {
+              var sEl = document.createElement('img');
+              sEl.className = 'theme-thumb-overlay thumb-star-' + si;
+              sEl.src = 'images/themes/wish-star-clear.png';
+              sEl.alt = '';
+              thumb.appendChild(sEl);
+            }
+          } else if (theme.id === 'sands-of-success') {
+            bg.src = 'images/themes/library.jpg';
+            thumb.appendChild(bg);
+            for (var hi = 1; hi <= 3; hi++) {
+              var hEl = document.createElement('img');
+              hEl.className = 'theme-thumb-overlay thumb-hourglass-' + hi;
+              hEl.src = 'images/themes/hourglass-clear.png';
+              hEl.alt = '';
+              thumb.appendChild(hEl);
+            }
+          } else if (theme.id === 'paper-planes-of-dreams') {
+            bg.src = 'images/themes/campus-sky.jpg';
+            thumb.appendChild(bg);
+            for (var pi = 1; pi <= 3; pi++) {
+              var pEl = document.createElement('img');
+              pEl.className = 'theme-thumb-overlay thumb-plane-' + pi;
+              pEl.src = 'images/themes/paper-plane-clear.png';
+              pEl.alt = '';
+              thumb.appendChild(pEl);
+            }
+          } else if (theme.id === 'sealed-with-pride') {
+            bg.src = 'images/themes/grad-desk.jpg';
+            thumb.appendChild(bg);
+            for (var ei = 1; ei <= 3; ei++) {
+              var eEl = document.createElement('img');
+              eEl.className = 'theme-thumb-overlay thumb-envelope-' + ei;
+              eEl.src = 'images/themes/envelope-sealed-clear.png';
+              eEl.alt = '';
+              thumb.appendChild(eEl);
+            }
+          } else if (theme.id === 'moments-under-glass') {
+            bg.src = 'images/themes/glass-domes.jpg';
+            thumb.appendChild(bg);
+          } else if (theme.id === 'two-peas-in-a-pod') {
+            bg.src = 'images/themes/pea-garden.jpg';
+            thumb.appendChild(bg);
+            var podEl = document.createElement('img');
+            podEl.className = 'theme-thumb-overlay thumb-pod-1';
+            podEl.src = 'images/themes/pod-open-clear.png';
+            podEl.alt = '';
+            thumb.appendChild(podEl);
+          } else if (theme.id === 'pinky-promise') {
+            bg.src = 'images/themes/promise-charms.jpg';
+            thumb.appendChild(bg);
           }
 
           var grad = document.createElement('div');
@@ -820,8 +944,8 @@
         btn.addEventListener('click', function () {
           state.themeId = theme.id;
           renderThemeGrid();
-          renderMainGreeting();
           updateWishPhotoVisibility();
+          renderMainGreeting();
         });
 
         themeGrid.appendChild(btn);
@@ -851,6 +975,25 @@
       state.name = nameInput.value;
       renderMainGreeting();
     });
+  }
+
+  function syncFriendNamesToPreview() {
+    if (nameInput && state.themeId !== 'two-peas-in-a-pod') return;
+    var n1 = friendName1Input ? friendName1Input.value.trim() : '';
+    var n2 = friendName2Input ? friendName2Input.value.trim() : '';
+    if (n1 && n2) {
+      state.name = n1 + ' & ' + n2;
+    } else {
+      state.name = n1 || n2;
+    }
+    renderMainGreeting();
+  }
+
+  if (friendName1Input) {
+    friendName1Input.addEventListener('input', syncFriendNamesToPreview);
+  }
+  if (friendName2Input) {
+    friendName2Input.addEventListener('input', syncFriendNamesToPreview);
   }
 
   if (messageInput) {
@@ -917,16 +1060,55 @@
     });
   }
 
+  var DEFAULT_WISHES_BY_OCCASION = {
+    Birthday: [
+      'Wishing you a year filled with warmth and quiet joy.',
+      'May every new chapter bring moments worth keeping.',
+      'Here is to celebrating you today and always.',
+    ],
+    Anniversary: [
+      'Here is to every quiet morning and golden evening we have shared.',
+      'May our love keep rising higher with every passing year.',
+      'Grateful for today, and excited for every chapter still ahead.',
+    ],
+    Graduation: [
+      'Every late night and quiet effort brought you to this moment.',
+      'Stand proud today—you earned every bit of this celebration.',
+      'May every road ahead open to bold dreams and bright horizons.',
+    ],
+    Friendship: [
+      'Every laugh we share turns an ordinary day into a favourite memory.',
+      'No matter where life takes us, you will always feel like home.',
+      'Two peas in a pod — grateful for every moment together.',
+    ],
+  };
+
   if (previewSurpriseBtn) {
     previewSurpriseBtn.addEventListener('click', function () {
+      var defWishes =
+        state.themeId === 'pinky-promise'
+          ? [
+              'No matter how far life takes us, I will always be right here for you.',
+              'Through every high and low, you will always have me in your corner.',
+              'Some friendships are meant to last a lifetime — ours is one of them.',
+            ]
+          : DEFAULT_WISHES_BY_OCCASION[state.occasion] || DEFAULT_WISHES_BY_OCCASION.Birthday;
+      var f1 = friendName1Input ? friendName1Input.value.trim() : '';
+      var f2 = friendName2Input ? friendName2Input.value.trim() : '';
+      var resolvedName =
+        state.name.trim() ||
+        (f1 && f2 ? f1 + ' & ' + f2 : f1 || f2) ||
+        'Someone Special';
       var payload = {
+        occasion: state.occasion,
         themeId: state.themeId,
-        name: state.name.trim() || 'Someone Special',
+        name: resolvedName,
+        friendNames: [f1 || 'Friend 1', f2 || 'Friend 2'],
         mainMessage: state.message.trim() || 'Every photo holds a moment we never want to forget.',
         wishes: [
-          (wish1Input && wish1Input.value.trim()) || 'Wishing you a year filled with warmth and quiet joy.',
-          (wish2Input && wish2Input.value.trim()) || 'May every new chapter bring moments worth keeping.',
-          (wish3Input && wish3Input.value.trim()) || 'Here is to celebrating you today and always.',
+          (wish1Input && wish1Input.value.trim()) || defWishes[0],
+          (wish2Input && wish2Input.value.trim()) || defWishes[1],
+          (wish3Input && wish3Input.value.trim()) || defWishes[2],
         ],
         wishPhotos: state.wishPhotos.slice(),
         photoDataUrl: state.photoDataUrl || '',
