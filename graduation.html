@@ -53,8 +53,39 @@
             </div>
 
             <div class="field-group">
-              <label for="greeting-message" class="field-label">Short Message</label>
+              <label for="greeting-message" class="field-label">Main Message</label>
               <textarea id="greeting-message" class="field-textarea" rows="4" maxlength="280" placeholder="Write a proud note for their next chapter..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Three Surprise Wishes <span class="field-hint">(optional — defaults used if empty)</span></span>
+
+              <div class="wish-item-group">
+                <input id="wish-1" class="field-input wish-input" type="text" maxlength="120" placeholder="Past: e.g. Every late night and quiet effort brought you to this moment." aria-label="First short wish">
+                <div class="wish-photo-row" hidden>
+                  <label for="wish-photo-1" class="btn-secondary wish-photo-trigger">Item 1 Photo (optional)</label>
+                  <input id="wish-photo-1" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-1" class="upload-file-name">No photo</span>
+                </div>
+              </div>
+
+              <div class="wish-item-group">
+                <input id="wish-2" class="field-input wish-input" type="text" maxlength="120" placeholder="Present: e.g. Stand proud today—you earned every bit of this celebration." aria-label="Second short wish">
+                <div class="wish-photo-row" hidden>
+                  <label for="wish-photo-2" class="btn-secondary wish-photo-trigger">Item 2 Photo (optional)</label>
+                  <input id="wish-photo-2" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-2" class="upload-file-name">No photo</span>
+                </div>
+              </div>
+
+              <div class="wish-item-group">
+                <input id="wish-3" class="field-input wish-input" type="text" maxlength="120" placeholder="Future: e.g. May every road ahead open to bold dreams and bright horizons." aria-label="Third short wish">
+                <div class="wish-photo-row" hidden>
+                  <label for="wish-photo-3" class="btn-secondary wish-photo-trigger">Item 3 Photo (optional)</label>
+                  <input id="wish-photo-3" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-3" class="upload-file-name">No photo</span>
+                </div>
+              </div>
             </div>
           </section>
         </div>
@@ -63,13 +94,14 @@
           <div class="preview-card-shell">
             <div class="preview-header-row">
               <span class="preview-label">Live Preview</span>
-              <span id="preview-meta" class="preview-meta">Graduation · Obsidian Crest</span>
+              <span id="preview-meta" class="preview-meta">Graduation · Sands of Success</span>
             </div>
             <div class="preview-canvas-wrap">
               <canvas id="greeting-canvas" width="1200" height="1500"></canvas>
             </div>
             <div class="preview-actions">
-              <button type="button" id="send-surprise-btn" class="btn-primary download-btn">Send Surprise</button>
+              <button type="button" id="preview-surprise-btn" class="btn-primary download-btn">Preview Surprise</button>
+              <button type="button" id="send-surprise-btn" class="btn-secondary preview-send-btn">Send Surprise</button>
               <button type="button" id="download-png-btn" class="btn-secondary download-secondary-btn">Download Image</button>
               <p id="share-status" class="share-status" aria-live="polite"></p>
             </div>
@@ -79,6 +111,8 @@
     </main>
   </div>
 
+  <script src="js/db.js"></script>
+  <script src="js/occasion-bgs.js"></script>
   <script src="js/create.js"></script>
 </body>
 </html>
