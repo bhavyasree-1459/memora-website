@@ -68,6 +68,435 @@ a:hover {
   }
 }
 
+/* Pieces of Us */
+.scene-items-pieces-of-us {
+  align-items: center;
+  justify-content: center;
+}
+
+.puzzle-board-stage {
+  position: relative;
+  width: min(82vw, 480px);
+  aspect-ratio: 3 / 2;
+}
+
+.puzzle-heart-glow-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 142%;
+  height: 156%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.puzzle-board-stage.is-complete .puzzle-heart-glow-canvas {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.puzzle-piece-btn {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 2;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.puzzle-piece-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puzzle-piece-1 {
+  transform: translate(-28%, -34%) rotate(-14deg);
+}
+
+.puzzle-piece-2 {
+  transform: translate(4%, 38%) rotate(9deg);
+}
+
+.puzzle-piece-3 {
+  transform: translate(28%, -30%) rotate(13deg);
+}
+
+.puzzle-piece-btn:hover:not(:disabled),
+.puzzle-piece-btn:focus-visible {
+  z-index: 4;
+  filter: drop-shadow(0 0 18px rgba(244, 207, 142, 0.6));
+}
+
+.puzzle-piece-btn.is-placed {
+  transform: translate(0, 0) rotate(0deg);
+  cursor: default;
+  z-index: 3;
+}
+
+.puzzle-board-stage.is-complete .puzzle-piece-btn.is-placed {
+  filter: drop-shadow(0 0 14px rgba(255, 212, 140, 0.45));
+}
+
+@media (max-width: 640px) {
+  .puzzle-board-stage {
+    width: min(86vw, 340px);
+  }
+
+  .puzzle-piece-1 {
+    transform: translate(-14%, -46%) rotate(-12deg);
+  }
+
+  .puzzle-piece-2 {
+    transform: translate(0%, 48%) rotate(8deg);
+  }
+
+  .puzzle-piece-3 {
+    transform: translate(14%, -42%) rotate(11deg);
+  }
+}
+
+/* Sands of Success */
+.surprise-page[data-theme='sands-of-success'] .scene-experience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 148, 0.72), rgba(242, 180, 92, 0.34) 52%, rgba(255, 200, 100, 0.14) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.15s ease;
+}
+
+.surprise-page[data-theme='sands-of-success'] .scene-experience.is-room-golden::after {
+  opacity: 1;
+}
+
+.scene-items-sands-of-success {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 56px;
+  padding-bottom: clamp(28px, 7vh, 74px);
+}
+
+.scene-items-sands-of-success .scene-item {
+  width: clamp(92px, 14vw, 134px);
+  padding: 6px;
+}
+
+.hourglass-item-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hourglass-sparkles-canvas {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 150%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hourglass-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 6, 2, 0.65));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.scene-items-sands-of-success .scene-item:hover:not(:disabled) .hourglass-photo-img,
+.scene-items-sands-of-success .scene-item:focus-visible .hourglass-photo-img {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 0 22px rgba(242, 194, 112, 0.75));
+}
+
+.scene-items-sands-of-success .scene-item.is-turning .hourglass-photo-img {
+  transform: rotate(180deg) scale(1.04);
+  filter: drop-shadow(0 0 28px rgba(255, 212, 120, 0.92));
+}
+
+.hourglass-label {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 6, 0.72);
+  border: 1px solid rgba(240, 196, 114, 0.45);
+  color: #faf4e8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .scene-items-sands-of-success {
+    gap: 14px 18px;
+    padding-bottom: 34px;
+  }
+
+  .scene-items-sands-of-success .scene-item {
+    width: 84px;
+  }
+
+  .hourglass-label {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+/* Paper Planes of Dreams */
+.scene-items-paper-planes-of-dreams {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: block;
+  overflow: hidden;
+}
+
+.plane-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 144px;
+  padding: 6px;
+  will-change: transform;
+}
+
+.plane-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 8, 18, 0.38));
+  transition: filter 0.3s ease;
+}
+
+.plane-photo-img.is-flipped {
+  transform: scaleX(-1);
+}
+
+.plane-flyer:hover:not(:disabled) .plane-photo-img,
+.plane-flyer:focus-visible .plane-photo-img {
+  filter: drop-shadow(0 0 22px rgba(242, 196, 122, 0.8));
+}
+
+.surprise-page[data-theme='paper-planes-of-dreams'] .surprise-card-3d {
+  animation: plane-card-unfold 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes plane-card-unfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotateX(48deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .plane-flyer {
+    width: 112px;
+  }
+}
+
+/* Sealed with Pride */
+.scene-items-sealed-with-pride {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 44px;
+  padding-bottom: clamp(32px, 8vh, 84px);
+}
+
+.scene-items-sealed-with-pride .scene-item {
+  padding: 6px;
+}
+
+.envelope-photo-wrap {
+  position: relative;
+  display: block;
+  width: clamp(144px, 21vw, 212px);
+  aspect-ratio: 640 / 472;
+}
+
+.envelope-img-sealed,
+.envelope-img-open {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(8, 4, 2, 0.58));
+  transition: opacity 0.42s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.envelope-img-open {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item:hover:not(:disabled) .envelope-img-sealed,
+.scene-items-sealed-with-pride .scene-item:focus-visible .envelope-img-sealed {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 0 22px rgba(240, 196, 114, 0.72));
+}
+
+.scene-items-sealed-with-pride .scene-item.is-cracking {
+  animation: envelope-crack 0.32s ease;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-sealed {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-open {
+  opacity: 1;
+}
+
+.surprise-page[data-theme='sealed-with-pride'] .garden-wish-dialog {
+  animation: envelope-letter-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes envelope-crack {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  65% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-sealed-with-pride {
+    gap: 14px 16px;
+    padding-bottom: 36px;
+  }
+
+  .envelope-photo-wrap {
+    width: 118px;
+  }
+}
+
+/* Moments Under Glass */
+.scene-items-moments-under-glass {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.domes-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.domes-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.domes-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dome-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 46% 46% 18% 18%;
+  overflow: hidden;
+}
+
+.dome-hotspot-1 {
+  left: 14.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-2 {
+  left: 39.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-3 {
+  left: 64.0%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-inner-glow {
+  position: absolute;
+  inset: 8% 10% 14%;
+  border-radius: 48% 48% 20% 20%;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 222, 148, 0.72), rgba(242, 184, 92, 0.32) 55%, rgba(242, 184, 92, 0) 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.dome-hotspot:hover:not(:disabled) .dome-inner-glow,
+.dome-hotspot:focus-visible .dome-inner-glow {
+  opacity: 0.42;
+}
+
+.dome-hotspot.is-glowing .dome-inner-glow {
+  opacity: 1;
+}
+
+.dome-sparkles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .domes-stage-box {
+    width: 100vw;
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .m {
     animation: none !important;
@@ -827,6 +1256,435 @@ a:hover {
   }
 }
 
+/* Pieces of Us */
+.scene-items-pieces-of-us {
+  align-items: center;
+  justify-content: center;
+}
+
+.puzzle-board-stage {
+  position: relative;
+  width: min(82vw, 480px);
+  aspect-ratio: 3 / 2;
+}
+
+.puzzle-heart-glow-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 142%;
+  height: 156%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.puzzle-board-stage.is-complete .puzzle-heart-glow-canvas {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.puzzle-piece-btn {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 2;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.puzzle-piece-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puzzle-piece-1 {
+  transform: translate(-28%, -34%) rotate(-14deg);
+}
+
+.puzzle-piece-2 {
+  transform: translate(4%, 38%) rotate(9deg);
+}
+
+.puzzle-piece-3 {
+  transform: translate(28%, -30%) rotate(13deg);
+}
+
+.puzzle-piece-btn:hover:not(:disabled),
+.puzzle-piece-btn:focus-visible {
+  z-index: 4;
+  filter: drop-shadow(0 0 18px rgba(244, 207, 142, 0.6));
+}
+
+.puzzle-piece-btn.is-placed {
+  transform: translate(0, 0) rotate(0deg);
+  cursor: default;
+  z-index: 3;
+}
+
+.puzzle-board-stage.is-complete .puzzle-piece-btn.is-placed {
+  filter: drop-shadow(0 0 14px rgba(255, 212, 140, 0.45));
+}
+
+@media (max-width: 640px) {
+  .puzzle-board-stage {
+    width: min(86vw, 340px);
+  }
+
+  .puzzle-piece-1 {
+    transform: translate(-14%, -46%) rotate(-12deg);
+  }
+
+  .puzzle-piece-2 {
+    transform: translate(0%, 48%) rotate(8deg);
+  }
+
+  .puzzle-piece-3 {
+    transform: translate(14%, -42%) rotate(11deg);
+  }
+}
+
+/* Sands of Success */
+.surprise-page[data-theme='sands-of-success'] .scene-experience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 148, 0.72), rgba(242, 180, 92, 0.34) 52%, rgba(255, 200, 100, 0.14) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.15s ease;
+}
+
+.surprise-page[data-theme='sands-of-success'] .scene-experience.is-room-golden::after {
+  opacity: 1;
+}
+
+.scene-items-sands-of-success {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 56px;
+  padding-bottom: clamp(28px, 7vh, 74px);
+}
+
+.scene-items-sands-of-success .scene-item {
+  width: clamp(92px, 14vw, 134px);
+  padding: 6px;
+}
+
+.hourglass-item-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hourglass-sparkles-canvas {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 150%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hourglass-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 6, 2, 0.65));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.scene-items-sands-of-success .scene-item:hover:not(:disabled) .hourglass-photo-img,
+.scene-items-sands-of-success .scene-item:focus-visible .hourglass-photo-img {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 0 22px rgba(242, 194, 112, 0.75));
+}
+
+.scene-items-sands-of-success .scene-item.is-turning .hourglass-photo-img {
+  transform: rotate(180deg) scale(1.04);
+  filter: drop-shadow(0 0 28px rgba(255, 212, 120, 0.92));
+}
+
+.hourglass-label {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 6, 0.72);
+  border: 1px solid rgba(240, 196, 114, 0.45);
+  color: #faf4e8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .scene-items-sands-of-success {
+    gap: 14px 18px;
+    padding-bottom: 34px;
+  }
+
+  .scene-items-sands-of-success .scene-item {
+    width: 84px;
+  }
+
+  .hourglass-label {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+/* Paper Planes of Dreams */
+.scene-items-paper-planes-of-dreams {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: block;
+  overflow: hidden;
+}
+
+.plane-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 144px;
+  padding: 6px;
+  will-change: transform;
+}
+
+.plane-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 8, 18, 0.38));
+  transition: filter 0.3s ease;
+}
+
+.plane-photo-img.is-flipped {
+  transform: scaleX(-1);
+}
+
+.plane-flyer:hover:not(:disabled) .plane-photo-img,
+.plane-flyer:focus-visible .plane-photo-img {
+  filter: drop-shadow(0 0 22px rgba(242, 196, 122, 0.8));
+}
+
+.surprise-page[data-theme='paper-planes-of-dreams'] .surprise-card-3d {
+  animation: plane-card-unfold 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes plane-card-unfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotateX(48deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .plane-flyer {
+    width: 112px;
+  }
+}
+
+/* Sealed with Pride */
+.scene-items-sealed-with-pride {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 44px;
+  padding-bottom: clamp(32px, 8vh, 84px);
+}
+
+.scene-items-sealed-with-pride .scene-item {
+  padding: 6px;
+}
+
+.envelope-photo-wrap {
+  position: relative;
+  display: block;
+  width: clamp(144px, 21vw, 212px);
+  aspect-ratio: 640 / 472;
+}
+
+.envelope-img-sealed,
+.envelope-img-open {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(8, 4, 2, 0.58));
+  transition: opacity 0.42s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.envelope-img-open {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item:hover:not(:disabled) .envelope-img-sealed,
+.scene-items-sealed-with-pride .scene-item:focus-visible .envelope-img-sealed {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 0 22px rgba(240, 196, 114, 0.72));
+}
+
+.scene-items-sealed-with-pride .scene-item.is-cracking {
+  animation: envelope-crack 0.32s ease;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-sealed {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-open {
+  opacity: 1;
+}
+
+.surprise-page[data-theme='sealed-with-pride'] .garden-wish-dialog {
+  animation: envelope-letter-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes envelope-crack {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  65% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-sealed-with-pride {
+    gap: 14px 16px;
+    padding-bottom: 36px;
+  }
+
+  .envelope-photo-wrap {
+    width: 118px;
+  }
+}
+
+/* Moments Under Glass */
+.scene-items-moments-under-glass {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.domes-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.domes-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.domes-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dome-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 46% 46% 18% 18%;
+  overflow: hidden;
+}
+
+.dome-hotspot-1 {
+  left: 14.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-2 {
+  left: 39.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-3 {
+  left: 64.0%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-inner-glow {
+  position: absolute;
+  inset: 8% 10% 14%;
+  border-radius: 48% 48% 20% 20%;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 222, 148, 0.72), rgba(242, 184, 92, 0.32) 55%, rgba(242, 184, 92, 0) 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.dome-hotspot:hover:not(:disabled) .dome-inner-glow,
+.dome-hotspot:focus-visible .dome-inner-glow {
+  opacity: 0.42;
+}
+
+.dome-hotspot.is-glowing .dome-inner-glow {
+  opacity: 1;
+}
+
+.dome-sparkles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .domes-stage-box {
+    width: 100vw;
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
@@ -1215,6 +2073,10 @@ a:hover {
   gap: 14px;
 }
 
+.theme-grid.theme-grid--single {
+  grid-template-columns: minmax(0, 340px);
+}
+
 .theme-option-card {
   display: flex;
   flex-direction: column;
@@ -1307,6 +2169,127 @@ a:hover {
   bottom: 12%;
   width: 28%;
   transform: translateX(-50%);
+}
+
+.thumb-lantern-1 {
+  left: 18%;
+  top: 26%;
+  width: 17%;
+  transform: rotate(-5deg);
+}
+
+.thumb-lantern-2 {
+  left: 42%;
+  top: 14%;
+  width: 19%;
+}
+
+.thumb-lantern-3 {
+  right: 18%;
+  top: 24%;
+  width: 17%;
+  transform: rotate(5deg);
+}
+
+.thumb-bottle-1 {
+  left: 14%;
+  bottom: 24%;
+  width: 24%;
+  transform: rotate(-10deg);
+}
+
+.thumb-bottle-2 {
+  left: 40%;
+  bottom: 30%;
+  width: 24%;
+  transform: rotate(4deg);
+}
+
+.thumb-bottle-3 {
+  right: 13%;
+  bottom: 22%;
+  width: 24%;
+  transform: rotate(-6deg);
+}
+
+.thumb-star-1 {
+  left: 22%;
+  top: 16%;
+  width: 24%;
+}
+
+.thumb-star-2 {
+  right: 22%;
+  top: 28%;
+  width: 22%;
+}
+
+.thumb-hourglass-1 {
+  left: 20%;
+  bottom: 14%;
+  width: 15%;
+}
+
+.thumb-hourglass-2 {
+  left: 42.5%;
+  bottom: 14%;
+  width: 15%;
+}
+
+.thumb-hourglass-3 {
+  right: 20%;
+  bottom: 14%;
+  width: 15%;
+}
+
+.thumb-plane-1 {
+  left: 16%;
+  top: 22%;
+  width: 24%;
+  transform: scaleX(-1) rotate(-14deg);
+}
+
+.thumb-plane-2 {
+  left: 40%;
+  top: 12%;
+  width: 24%;
+  transform: scaleX(-1) rotate(-6deg);
+}
+
+.thumb-plane-3 {
+  right: 14%;
+  top: 26%;
+  width: 24%;
+  transform: rotate(10deg);
+}
+
+.thumb-envelope-1 {
+  left: 14%;
+  bottom: 14%;
+  width: 23%;
+  transform: rotate(-6deg);
+}
+
+.thumb-envelope-2 {
+  left: 38.5%;
+  bottom: 18%;
+  width: 23%;
+  transform: rotate(2deg);
+}
+
+.thumb-envelope-3 {
+  right: 14%;
+  bottom: 14%;
+  width: 23%;
+  transform: rotate(7deg);
+}
+
+.thumb-pod-1 {
+  left: 50%;
+  top: 56%;
+  width: 78%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
 }
 
 .theme-thumb-gradient {
@@ -1792,6 +2775,11 @@ a:hover {
   object-fit: cover;
 }
 
+.surprise-photo-frame img[hidden],
+.surprise-photo-placeholder[hidden] {
+  display: none;
+}
+
 .surprise-photo-placeholder {
   width: 100%;
   height: 100%;
@@ -1882,6 +2870,435 @@ a:hover {
   .surprise-photo-frame {
     width: 176px;
     height: 176px;
+  }
+}
+
+/* Pieces of Us */
+.scene-items-pieces-of-us {
+  align-items: center;
+  justify-content: center;
+}
+
+.puzzle-board-stage {
+  position: relative;
+  width: min(82vw, 480px);
+  aspect-ratio: 3 / 2;
+}
+
+.puzzle-heart-glow-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 142%;
+  height: 156%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.puzzle-board-stage.is-complete .puzzle-heart-glow-canvas {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.puzzle-piece-btn {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 2;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.puzzle-piece-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puzzle-piece-1 {
+  transform: translate(-28%, -34%) rotate(-14deg);
+}
+
+.puzzle-piece-2 {
+  transform: translate(4%, 38%) rotate(9deg);
+}
+
+.puzzle-piece-3 {
+  transform: translate(28%, -30%) rotate(13deg);
+}
+
+.puzzle-piece-btn:hover:not(:disabled),
+.puzzle-piece-btn:focus-visible {
+  z-index: 4;
+  filter: drop-shadow(0 0 18px rgba(244, 207, 142, 0.6));
+}
+
+.puzzle-piece-btn.is-placed {
+  transform: translate(0, 0) rotate(0deg);
+  cursor: default;
+  z-index: 3;
+}
+
+.puzzle-board-stage.is-complete .puzzle-piece-btn.is-placed {
+  filter: drop-shadow(0 0 14px rgba(255, 212, 140, 0.45));
+}
+
+@media (max-width: 640px) {
+  .puzzle-board-stage {
+    width: min(86vw, 340px);
+  }
+
+  .puzzle-piece-1 {
+    transform: translate(-14%, -46%) rotate(-12deg);
+  }
+
+  .puzzle-piece-2 {
+    transform: translate(0%, 48%) rotate(8deg);
+  }
+
+  .puzzle-piece-3 {
+    transform: translate(14%, -42%) rotate(11deg);
+  }
+}
+
+/* Sands of Success */
+.surprise-page[data-theme='sands-of-success'] .scene-experience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 148, 0.72), rgba(242, 180, 92, 0.34) 52%, rgba(255, 200, 100, 0.14) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.15s ease;
+}
+
+.surprise-page[data-theme='sands-of-success'] .scene-experience.is-room-golden::after {
+  opacity: 1;
+}
+
+.scene-items-sands-of-success {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 56px;
+  padding-bottom: clamp(28px, 7vh, 74px);
+}
+
+.scene-items-sands-of-success .scene-item {
+  width: clamp(92px, 14vw, 134px);
+  padding: 6px;
+}
+
+.hourglass-item-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hourglass-sparkles-canvas {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 150%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hourglass-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 6, 2, 0.65));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.scene-items-sands-of-success .scene-item:hover:not(:disabled) .hourglass-photo-img,
+.scene-items-sands-of-success .scene-item:focus-visible .hourglass-photo-img {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 0 22px rgba(242, 194, 112, 0.75));
+}
+
+.scene-items-sands-of-success .scene-item.is-turning .hourglass-photo-img {
+  transform: rotate(180deg) scale(1.04);
+  filter: drop-shadow(0 0 28px rgba(255, 212, 120, 0.92));
+}
+
+.hourglass-label {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 6, 0.72);
+  border: 1px solid rgba(240, 196, 114, 0.45);
+  color: #faf4e8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .scene-items-sands-of-success {
+    gap: 14px 18px;
+    padding-bottom: 34px;
+  }
+
+  .scene-items-sands-of-success .scene-item {
+    width: 84px;
+  }
+
+  .hourglass-label {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+/* Paper Planes of Dreams */
+.scene-items-paper-planes-of-dreams {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: block;
+  overflow: hidden;
+}
+
+.plane-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 144px;
+  padding: 6px;
+  will-change: transform;
+}
+
+.plane-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 8, 18, 0.38));
+  transition: filter 0.3s ease;
+}
+
+.plane-photo-img.is-flipped {
+  transform: scaleX(-1);
+}
+
+.plane-flyer:hover:not(:disabled) .plane-photo-img,
+.plane-flyer:focus-visible .plane-photo-img {
+  filter: drop-shadow(0 0 22px rgba(242, 196, 122, 0.8));
+}
+
+.surprise-page[data-theme='paper-planes-of-dreams'] .surprise-card-3d {
+  animation: plane-card-unfold 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes plane-card-unfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotateX(48deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .plane-flyer {
+    width: 112px;
+  }
+}
+
+/* Sealed with Pride */
+.scene-items-sealed-with-pride {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 44px;
+  padding-bottom: clamp(32px, 8vh, 84px);
+}
+
+.scene-items-sealed-with-pride .scene-item {
+  padding: 6px;
+}
+
+.envelope-photo-wrap {
+  position: relative;
+  display: block;
+  width: clamp(144px, 21vw, 212px);
+  aspect-ratio: 640 / 472;
+}
+
+.envelope-img-sealed,
+.envelope-img-open {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(8, 4, 2, 0.58));
+  transition: opacity 0.42s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.envelope-img-open {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item:hover:not(:disabled) .envelope-img-sealed,
+.scene-items-sealed-with-pride .scene-item:focus-visible .envelope-img-sealed {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 0 22px rgba(240, 196, 114, 0.72));
+}
+
+.scene-items-sealed-with-pride .scene-item.is-cracking {
+  animation: envelope-crack 0.32s ease;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-sealed {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-open {
+  opacity: 1;
+}
+
+.surprise-page[data-theme='sealed-with-pride'] .garden-wish-dialog {
+  animation: envelope-letter-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes envelope-crack {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  65% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-sealed-with-pride {
+    gap: 14px 16px;
+    padding-bottom: 36px;
+  }
+
+  .envelope-photo-wrap {
+    width: 118px;
+  }
+}
+
+/* Moments Under Glass */
+.scene-items-moments-under-glass {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.domes-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.domes-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.domes-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dome-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 46% 46% 18% 18%;
+  overflow: hidden;
+}
+
+.dome-hotspot-1 {
+  left: 14.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-2 {
+  left: 39.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-3 {
+  left: 64.0%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-inner-glow {
+  position: absolute;
+  inset: 8% 10% 14%;
+  border-radius: 48% 48% 20% 20%;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 222, 148, 0.72), rgba(242, 184, 92, 0.32) 55%, rgba(242, 184, 92, 0) 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.dome-hotspot:hover:not(:disabled) .dome-inner-glow,
+.dome-hotspot:focus-visible .dome-inner-glow {
+  opacity: 0.42;
+}
+
+.dome-hotspot.is-glowing .dome-inner-glow {
+  opacity: 1;
+}
+
+.dome-sparkles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .domes-stage-box {
+    width: 100vw;
+    height: auto;
   }
 }
 
@@ -2339,7 +3756,15 @@ a:hover {
 
 .surprise-page[data-theme='balloon-of-wishes'] .occasion-header,
 .surprise-page[data-theme='treasure-of-memories'] .occasion-header,
-.surprise-page[data-theme='gift-of-memories'] .occasion-header {
+.surprise-page[data-theme='gift-of-memories'] .occasion-header,
+.surprise-page[data-theme='lanterns-of-love'] .occasion-header,
+.surprise-page[data-theme='messages-in-a-bottle'] .occasion-header,
+.surprise-page[data-theme='pieces-of-us'] .occasion-header,
+.surprise-page[data-theme='written-in-the-stars'] .occasion-header,
+.surprise-page[data-theme='sands-of-success'] .occasion-header,
+.surprise-page[data-theme='paper-planes-of-dreams'] .occasion-header,
+.surprise-page[data-theme='sealed-with-pride'] .occasion-header,
+.surprise-page[data-theme='moments-under-glass'] .occasion-header {
   position: relative;
   z-index: 6;
 }
@@ -2399,6 +3824,66 @@ a:hover {
 
 .surprise-page[data-theme='gift-of-memories'] .scene-backdrop {
   background: url(../images/themes/gift-room.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='lanterns-of-love'] .scene-backdrop {
+  background: url(../images/themes/anniversary-beach.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='messages-in-a-bottle'] .scene-backdrop {
+  background: url(../images/themes/bottle-beach.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='pieces-of-us'] .scene-backdrop {
+  background: url(../images/themes/puzzle-table.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='written-in-the-stars'] .scene-backdrop {
+  background: url(../images/themes/star-night.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='sands-of-success'] .scene-backdrop {
+  background: url(../images/themes/library.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='paper-planes-of-dreams'] .scene-backdrop {
+  background: url(../images/themes/campus-sky.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='sealed-with-pride'] .scene-backdrop {
+  background: url(../images/themes/grad-desk.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='two-peas-in-a-pod'] .scene-backdrop {
+  background: url(../images/themes/pea-garden.jpg) center / cover no-repeat;
+}
+
+.surprise-page[data-theme='moments-under-glass'] .scene-backdrop,
+.surprise-page[data-theme='pinky-promise'] .scene-backdrop {
+  display: none;
+}
+
+.surprise-page[data-theme='moments-under-glass'] .scene-experience {
+  padding: 0;
+  background: #0b0704;
+  justify-content: center;
+}
+
+.surprise-page[data-theme='pinky-promise'] .scene-experience {
+  padding: 0;
+  background: #0d0810;
+  justify-content: center;
+}
+
+.surprise-page[data-theme='moments-under-glass'] .garden-hud,
+.surprise-page[data-theme='pinky-promise'] .garden-hud {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 680px);
+  z-index: 6;
+  pointer-events: none;
 }
 
 .scene-vignette {
@@ -2813,13 +4298,748 @@ a:hover {
   object-fit: cover;
 }
 
+/* Lanterns of Love */
+.scene-items-lanterns-of-love {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px 64px;
+  padding-bottom: clamp(44px, 10vh, 110px);
+}
+
+.scene-items-lanterns-of-love .scene-item {
+  width: clamp(104px, 16vw, 152px);
+  padding: 6px;
+  animation: lantern-sway 4.4s ease-in-out infinite;
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease 0.25s, filter 0.35s ease;
+}
+
+.scene-items-lanterns-of-love .scene-item-1 {
+  margin-bottom: 18px;
+  animation-delay: 0s;
+}
+
+.scene-items-lanterns-of-love .scene-item-2 {
+  margin-bottom: 54px;
+  animation-delay: -1.4s;
+}
+
+.scene-items-lanterns-of-love .scene-item-3 {
+  margin-bottom: 12px;
+  animation-delay: -2.7s;
+}
+
+.lantern-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(255, 186, 92, 0.55));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.scene-items-lanterns-of-love .scene-item:hover:not(:disabled) .lantern-photo-img,
+.scene-items-lanterns-of-love .scene-item:focus-visible .lantern-photo-img {
+  transform: translateY(-8px) scale(1.05);
+  filter: drop-shadow(0 0 32px rgba(255, 206, 118, 0.85));
+}
+
+.scene-items-lanterns-of-love .scene-item.is-rising {
+  animation: none;
+  transform: translateY(-42vh) scale(0.68);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+@keyframes lantern-sway {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-lanterns-of-love {
+    gap: 16px 20px;
+    padding-bottom: 48px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item {
+    width: 92px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item-2 {
+    margin-bottom: 34px;
+  }
+}
+
+/* Messages in a Bottle */
+.scene-items-messages-in-a-bottle {
+  align-items: center;
+  justify-content: center;
+  gap: 24px 48px;
+  padding-top: clamp(32px, 8vh, 80px);
+}
+
+.scene-items-messages-in-a-bottle .scene-item {
+  width: clamp(130px, 20vw, 196px);
+  padding: 6px;
+  animation: bottle-bob 3.8s ease-in-out infinite;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.35s ease;
+}
+
+.scene-items-messages-in-a-bottle .scene-item-1 {
+  margin-top: 18px;
+  animation-delay: 0s;
+}
+
+.scene-items-messages-in-a-bottle .scene-item-2 {
+  margin-top: -16px;
+  animation-delay: -1.2s;
+}
+
+.scene-items-messages-in-a-bottle .scene-item-3 {
+  margin-top: 24px;
+  animation-delay: -2.4s;
+}
+
+.bottle-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(10, 14, 18, 0.42));
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.scene-items-messages-in-a-bottle .scene-item:hover:not(:disabled) .bottle-photo-img,
+.scene-items-messages-in-a-bottle .scene-item:focus-visible .bottle-photo-img {
+  transform: translateY(-6px) scale(1.06);
+  filter: drop-shadow(0 12px 24px rgba(244, 207, 142, 0.55));
+}
+
+.scene-items-messages-in-a-bottle .scene-item.is-washing-ashore {
+  animation: none;
+  transform: translateY(15vh) scale(1.16) rotate(4deg);
+}
+
+.scene-items-messages-in-a-bottle .scene-item.is-cork-popped {
+  animation: bottle-cork-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scene-items-messages-in-a-bottle .scene-item.is-collected {
+  opacity: 0.42;
+  filter: saturate(0.75);
+}
+
+.surprise-page[data-theme='messages-in-a-bottle'] .garden-wish-dialog {
+  transform-origin: top center;
+  animation: letter-unroll 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bottle-bob {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes bottle-cork-pop {
+  0% {
+    transform: translateY(15vh) scale(1.16) rotate(4deg);
+  }
+  45% {
+    transform: translateY(12vh) scale(1.22) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(15vh) scale(1.14) rotate(0deg);
+  }
+}
+
+@keyframes letter-unroll {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.18) translateY(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1) translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-messages-in-a-bottle {
+    gap: 14px 16px;
+    padding-top: 24px;
+  }
+
+  .scene-items-messages-in-a-bottle .scene-item {
+    width: 112px;
+  }
+}
+
+/* Pieces of Us */
+.scene-items-pieces-of-us {
+  align-items: center;
+  justify-content: center;
+}
+
+.puzzle-board-stage {
+  position: relative;
+  width: min(82vw, 480px);
+  aspect-ratio: 3 / 2;
+}
+
+.puzzle-heart-glow-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 142%;
+  height: 156%;
+  transform: translate(-50%, -50%) scale(0.9);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.puzzle-board-stage.is-complete .puzzle-heart-glow-canvas {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.puzzle-piece-btn {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 0;
+  z-index: 2;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.puzzle-piece-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.puzzle-piece-1 {
+  transform: translate(-28%, -34%) rotate(-14deg);
+}
+
+.puzzle-piece-2 {
+  transform: translate(4%, 38%) rotate(9deg);
+}
+
+.puzzle-piece-3 {
+  transform: translate(28%, -30%) rotate(13deg);
+}
+
+.puzzle-piece-btn:hover:not(:disabled),
+.puzzle-piece-btn:focus-visible {
+  z-index: 4;
+  filter: drop-shadow(0 0 18px rgba(244, 207, 142, 0.6));
+}
+
+.puzzle-piece-btn.is-placed {
+  transform: translate(0, 0) rotate(0deg);
+  cursor: default;
+  z-index: 3;
+}
+
+.puzzle-board-stage.is-complete .puzzle-piece-btn.is-placed {
+  filter: drop-shadow(0 0 14px rgba(255, 212, 140, 0.45));
+}
+
+@media (max-width: 640px) {
+  .puzzle-board-stage {
+    width: min(86vw, 340px);
+  }
+
+  .puzzle-piece-1 {
+    transform: translate(-14%, -46%) rotate(-12deg);
+  }
+
+  .puzzle-piece-2 {
+    transform: translate(0%, 48%) rotate(8deg);
+  }
+
+  .puzzle-piece-3 {
+    transform: translate(14%, -42%) rotate(11deg);
+  }
+}
+
+/* Written in the Stars */
+.scene-items-written-in-the-stars {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+.star-constellation-canvas {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(86vw, 520px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.scene-items-written-in-the-stars .scene-item {
+  position: absolute;
+  top: 34%;
+  width: clamp(120px, 18vw, 176px);
+  padding: 0;
+  z-index: 2;
+  transition: left 1.15s cubic-bezier(0.22, 1, 0.36, 1), top 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.scene-items-written-in-the-stars .scene-item-1 {
+  left: 22%;
+  animation: star-drift-1 6.4s ease-in-out infinite;
+}
+
+.scene-items-written-in-the-stars .scene-item-2 {
+  left: 62%;
+  top: 26%;
+  animation: star-drift-2 7s ease-in-out infinite;
+}
+
+.wish-star-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: star-twinkle 3.2s ease-in-out infinite;
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.scene-items-written-in-the-stars .scene-item-2 .wish-star-img {
+  animation-delay: -1.6s;
+}
+
+.scene-items-written-in-the-stars .scene-item:hover:not(:disabled) .wish-star-img,
+.scene-items-written-in-the-stars .scene-item:focus-visible .wish-star-img {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 24px rgba(255, 224, 150, 0.9));
+}
+
+.scene-items-written-in-the-stars .scene-item.is-gliding-together {
+  animation: none;
+  top: 22%;
+}
+
+.scene-items-written-in-the-stars .scene-item-1.is-gliding-together {
+  left: calc(50% - 94px);
+}
+
+.scene-items-written-in-the-stars .scene-item-2.is-gliding-together {
+  left: calc(50% - 26px);
+}
+
+@keyframes star-drift-1 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(16px, -14px);
+  }
+}
+
+@keyframes star-drift-2 {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-18px, 12px);
+  }
+}
+
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: 0.84;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-written-in-the-stars .scene-item {
+    width: 108px;
+  }
+
+  .scene-items-written-in-the-stars .scene-item-1 {
+    left: 10%;
+  }
+
+  .scene-items-written-in-the-stars .scene-item-2 {
+    left: 58%;
+  }
+
+  .scene-items-written-in-the-stars .scene-item-1.is-gliding-together {
+    left: calc(50% - 76px);
+  }
+
+  .scene-items-written-in-the-stars .scene-item-2.is-gliding-together {
+    left: calc(50% - 24px);
+  }
+}
+
+/* Sands of Success */
+.surprise-page[data-theme='sands-of-success'] .scene-experience::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 224, 148, 0.72), rgba(242, 180, 92, 0.34) 52%, rgba(255, 200, 100, 0.14) 100%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transition: opacity 1.15s ease;
+}
+
+.surprise-page[data-theme='sands-of-success'] .scene-experience.is-room-golden::after {
+  opacity: 1;
+}
+
+.scene-items-sands-of-success {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 56px;
+  padding-bottom: clamp(28px, 7vh, 74px);
+}
+
+.scene-items-sands-of-success .scene-item {
+  width: clamp(92px, 14vw, 134px);
+  padding: 6px;
+}
+
+.hourglass-item-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hourglass-sparkles-canvas {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 150%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.hourglass-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 6, 2, 0.65));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.scene-items-sands-of-success .scene-item:hover:not(:disabled) .hourglass-photo-img,
+.scene-items-sands-of-success .scene-item:focus-visible .hourglass-photo-img {
+  transform: translateY(-6px) scale(1.05);
+  filter: drop-shadow(0 0 22px rgba(242, 194, 112, 0.75));
+}
+
+.scene-items-sands-of-success .scene-item.is-turning .hourglass-photo-img {
+  transform: rotate(180deg) scale(1.04);
+  filter: drop-shadow(0 0 28px rgba(255, 212, 120, 0.92));
+}
+
+.hourglass-label {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 6, 0.72);
+  border: 1px solid rgba(240, 196, 114, 0.45);
+  color: #faf4e8;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .scene-items-sands-of-success {
+    gap: 14px 18px;
+    padding-bottom: 34px;
+  }
+
+  .scene-items-sands-of-success .scene-item {
+    width: 84px;
+  }
+
+  .hourglass-label {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+}
+
+/* Paper Planes of Dreams */
+.scene-items-paper-planes-of-dreams {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: block;
+  overflow: hidden;
+}
+
+.plane-flyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 144px;
+  padding: 6px;
+  will-change: transform;
+}
+
+.plane-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(10, 8, 18, 0.38));
+  transition: filter 0.3s ease;
+}
+
+.plane-photo-img.is-flipped {
+  transform: scaleX(-1);
+}
+
+.plane-flyer:hover:not(:disabled) .plane-photo-img,
+.plane-flyer:focus-visible .plane-photo-img {
+  filter: drop-shadow(0 0 22px rgba(242, 196, 122, 0.8));
+}
+
+.surprise-page[data-theme='paper-planes-of-dreams'] .surprise-card-3d {
+  animation: plane-card-unfold 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes plane-card-unfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.35) rotateX(48deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateX(0deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .plane-flyer {
+    width: 112px;
+  }
+}
+
+/* Sealed with Pride */
+.scene-items-sealed-with-pride {
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 44px;
+  padding-bottom: clamp(32px, 8vh, 84px);
+}
+
+.scene-items-sealed-with-pride .scene-item {
+  padding: 6px;
+}
+
+.envelope-photo-wrap {
+  position: relative;
+  display: block;
+  width: clamp(144px, 21vw, 212px);
+  aspect-ratio: 640 / 472;
+}
+
+.envelope-img-sealed,
+.envelope-img-open {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 18px rgba(8, 4, 2, 0.58));
+  transition: opacity 0.42s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.envelope-img-open {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item:hover:not(:disabled) .envelope-img-sealed,
+.scene-items-sealed-with-pride .scene-item:focus-visible .envelope-img-sealed {
+  transform: translateY(-6px) scale(1.04);
+  filter: drop-shadow(0 0 22px rgba(240, 196, 114, 0.72));
+}
+
+.scene-items-sealed-with-pride .scene-item.is-cracking {
+  animation: envelope-crack 0.32s ease;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-sealed {
+  opacity: 0;
+}
+
+.scene-items-sealed-with-pride .scene-item.is-opened .envelope-img-open {
+  opacity: 1;
+}
+
+.surprise-page[data-theme='sealed-with-pride'] .garden-wish-dialog {
+  animation: envelope-letter-rise 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes envelope-crack {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  65% {
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+
+@keyframes envelope-letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-sealed-with-pride {
+    gap: 14px 16px;
+    padding-bottom: 36px;
+  }
+
+  .envelope-photo-wrap {
+    width: 118px;
+  }
+}
+
+/* Moments Under Glass */
+.scene-items-moments-under-glass {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.domes-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.domes-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.domes-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dome-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 46% 46% 18% 18%;
+  overflow: hidden;
+}
+
+.dome-hotspot-1 {
+  left: 14.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-2 {
+  left: 39.3%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-hotspot-3 {
+  left: 64.0%;
+  top: 20.8%;
+  width: 20.9%;
+  height: 64%;
+}
+
+.dome-inner-glow {
+  position: absolute;
+  inset: 8% 10% 14%;
+  border-radius: 48% 48% 20% 20%;
+  background: radial-gradient(circle at 50% 60%, rgba(255, 222, 148, 0.72), rgba(242, 184, 92, 0.32) 55%, rgba(242, 184, 92, 0) 80%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.dome-hotspot:hover:not(:disabled) .dome-inner-glow,
+.dome-hotspot:focus-visible .dome-inner-glow {
+  opacity: 0.42;
+}
+
+.dome-hotspot.is-glowing .dome-inner-glow {
+  opacity: 1;
+}
+
+.dome-sparkles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .domes-stage-box {
+    width: 100vw;
+    height: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .treasure-key-btn,
   .balloon-flyer,
   .mini-fly-balloon,
   .pop-fragment,
   .pop-confetti,
-  .scene-items-gift-of-memories .scene-item.is-shaking {
+  .scene-items-gift-of-memories .scene-item.is-shaking,
+  .scene-items-lanterns-of-love .scene-item,
+  .scene-items-messages-in-a-bottle .scene-item,
+  .surprise-page[data-theme='messages-in-a-bottle'] .garden-wish-dialog,
+  .scene-items-written-in-the-stars .scene-item,
+  .wish-star-img {
     animation: none;
   }
 
@@ -2827,8 +5047,343 @@ a:hover {
   .box-open-glow,
   .gift-img-closed,
   .gift-img-open,
-  .gift-golden-glow {
+  .gift-golden-glow,
+  .scene-items-lanterns-of-love .scene-item,
+  .scene-items-messages-in-a-bottle .scene-item,
+  .scene-items-written-in-the-stars .scene-item {
     transition: none;
+  }
+}
+
+/* ==========================================================================
+   Two Peas in a Pod (Friendship)
+   ========================================================================== */
+
+.scene-items-two-peas-in-a-pod {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: min(56vh, 440px);
+}
+
+.pea-pod-stage {
+  position: relative;
+  width: min(92vw, 760px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.pea-pod-shell {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 314;
+}
+
+.pod-img-closed,
+.pod-img-open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5));
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pod-img-closed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pod-img-open {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.pea-pod-stage.is-pod-open .pod-img-closed {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+.pea-pod-stage.is-pod-open .pod-img-open {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pod-closed-trigger {
+  position: absolute;
+  inset: 4% 3%;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.3s ease;
+}
+
+.pod-closed-trigger:hover,
+.pod-closed-trigger:focus-visible {
+  transform: scale(1.02);
+  outline: none;
+}
+
+.pod-closed-trigger:focus-visible {
+  box-shadow: 0 0 0 3px rgba(220, 231, 160, 0.65);
+}
+
+.pea-pod-stage.is-pod-open .pod-closed-trigger {
+  pointer-events: none;
+}
+
+.scene-items-two-peas-in-a-pod .pea-btn {
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0.65);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.25s,
+    filter 0.45s ease;
+}
+
+.scene-items-two-peas-in-a-pod .scene-item-1.pea-btn {
+  left: 33.4%;
+  top: 53.5%;
+}
+
+.scene-items-two-peas-in-a-pod .scene-item-2.pea-btn {
+  left: 57.3%;
+  top: 51.5%;
+}
+
+.pea-pod-stage.is-pod-open .pea-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.pea-pod-stage.is-pod-open .pea-btn:not(:disabled):hover,
+.pea-pod-stage.is-pod-open .pea-btn:not(:disabled):focus-visible {
+  transform: translate(-50%, -54%) scale(1.08);
+  outline: none;
+}
+
+.pea-avatar-frame {
+  width: clamp(44px, 7.2vw, 72px);
+  height: clamp(44px, 7.2vw, 72px);
+  border-radius: 50%;
+  border: 2.5px solid rgba(250, 246, 224, 0.92);
+  background: radial-gradient(circle at 32% 30%, #a5cc58, #5d8428);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(220, 231, 160, 0.38);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.pea-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pea-avatar-monogram {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(18px, 2.8vw, 28px);
+  font-weight: 500;
+  color: #fdfcf5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.pea-friend-name {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(14, 22, 11, 0.78);
+  border: 1px solid rgba(220, 231, 160, 0.36);
+  color: #f6f8ef;
+  font-size: clamp(12px, 1.5vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38);
+}
+
+.pea-btn.is-collected .pea-avatar-frame {
+  border-color: #f3e4a2;
+  box-shadow: 0 0 22px rgba(243, 228, 162, 0.75),
+    0 6px 18px rgba(0, 0, 0, 0.42);
+}
+
+.pea-pod-stage.is-peas-glowing .pea-avatar-frame {
+  border-color: #fff6cc;
+  box-shadow: 0 0 34px rgba(246, 232, 152, 0.95),
+    0 0 64px rgba(196, 224, 134, 0.75);
+  animation: peaTogetherGlow 1.3s ease-in-out infinite alternate;
+}
+
+.pea-pod-stage.is-peas-glowing .pod-img-open {
+  filter: drop-shadow(0 0 32px rgba(220, 231, 160, 0.55))
+    drop-shadow(0 22px 34px rgba(0, 0, 0, 0.5));
+}
+
+@keyframes peaTogetherGlow {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 26px rgba(246, 232, 152, 0.85),
+      0 0 52px rgba(196, 224, 134, 0.65);
+  }
+  to {
+    transform: scale(1.08);
+    box-shadow: 0 0 42px rgba(255, 245, 190, 1),
+      0 0 76px rgba(210, 238, 145, 0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-img-closed,
+  .pod-img-open,
+  .scene-items-two-peas-in-a-pod .pea-btn {
+    transition: none;
+  }
+
+  .pea-pod-stage.is-peas-glowing .pea-avatar-frame {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Pinky Promise (Friendship)
+   ========================================================================== */
+.scene-items-pinky-promise {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.charms-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.charms-stage-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.charms-thread-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.charms-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.charm-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.charm-hotspot-1 {
+  left: 25%;
+  top: 67.5%;
+  width: 14%;
+  height: 26%;
+}
+
+.charm-hotspot-2 {
+  left: 43%;
+  top: 66%;
+  width: 14%;
+  height: 24.5%;
+}
+
+.charm-hotspot-3 {
+  left: 60%;
+  top: 63%;
+  width: 18%;
+  height: 19%;
+}
+
+.charm-inner-glow {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 152, 0.78), rgba(244, 188, 92, 0.34) 52%, rgba(244, 188, 92, 0) 76%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.charm-hotspot:hover:not(:disabled) .charm-inner-glow,
+.charm-hotspot:focus-visible .charm-inner-glow {
+  opacity: 0.4;
+}
+
+.charm-hotspot:focus-visible {
+  outline: 2px solid rgba(255, 226, 152, 0.85);
+  outline-offset: 2px;
+}
+
+.charm-hotspot.is-glowing .charm-inner-glow {
+  opacity: 1;
+}
+
+.charm-sparkles-canvas {
+  position: absolute;
+  inset: -20%;
+  width: 140%;
+  height: 140%;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .charms-stage-box {
+    width: 100vw;
+    height: auto;
   }
 }
 
