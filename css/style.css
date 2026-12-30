@@ -3764,7 +3764,8 @@ a:hover {
 .surprise-page[data-theme='sands-of-success'] .occasion-header,
 .surprise-page[data-theme='paper-planes-of-dreams'] .occasion-header,
 .surprise-page[data-theme='sealed-with-pride'] .occasion-header,
-.surprise-page[data-theme='moments-under-glass'] .occasion-header {
+.surprise-page[data-theme='moments-under-glass'] .occasion-header,
+.surprise-page[data-theme='diya-glow'] .occasion-header {
   position: relative;
   z-index: 6;
 }
@@ -3858,8 +3859,14 @@ a:hover {
   background: url(../images/themes/pea-garden.jpg) center / cover no-repeat;
 }
 
+.surprise-page[data-theme='diya-glow'] .scene-backdrop {
+  background: url(../images/themes/diya-courtyard.jpg) center / cover no-repeat;
+}
+
 .surprise-page[data-theme='moments-under-glass'] .scene-backdrop,
-.surprise-page[data-theme='pinky-promise'] .scene-backdrop {
+.surprise-page[data-theme='pinky-promise'] .scene-backdrop,
+.surprise-page[data-theme='our-little-universe'] .scene-backdrop,
+.surprise-page[data-theme='our-secret-language'] .scene-backdrop {
   display: none;
 }
 
@@ -3875,8 +3882,22 @@ a:hover {
   justify-content: center;
 }
 
+.surprise-page[data-theme='our-little-universe'] .scene-experience {
+  padding: 0;
+  background: #060810;
+  justify-content: center;
+}
+
+.surprise-page[data-theme='our-secret-language'] .scene-experience {
+  padding: 0;
+  background: #0d0805;
+  justify-content: center;
+}
+
 .surprise-page[data-theme='moments-under-glass'] .garden-hud,
-.surprise-page[data-theme='pinky-promise'] .garden-hud {
+.surprise-page[data-theme='pinky-promise'] .garden-hud,
+.surprise-page[data-theme='our-little-universe'] .garden-hud,
+.surprise-page[data-theme='our-secret-language'] .garden-hud {
   position: fixed;
   top: 76px;
   left: 50%;
@@ -4342,10 +4363,19 @@ a:hover {
   filter: drop-shadow(0 0 32px rgba(255, 206, 118, 0.85));
 }
 
+.lantern-heart-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
 .scene-items-lanterns-of-love .scene-item.is-rising {
   animation: none;
-  transform: translateY(-42vh) scale(0.68);
-  opacity: 0.12;
+  opacity: 0.96;
+  z-index: 2;
   pointer-events: none;
 }
 
@@ -4360,16 +4390,48 @@ a:hover {
 
 @media (max-width: 640px) {
   .scene-items-lanterns-of-love {
-    gap: 16px 20px;
-    padding-bottom: 48px;
+    gap: 12px 14px;
+    padding-bottom: 24px;
   }
 
   .scene-items-lanterns-of-love .scene-item {
-    width: 92px;
+    width: 68px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item-1 {
+    margin-bottom: 10px;
   }
 
   .scene-items-lanterns-of-love .scene-item-2 {
-    margin-bottom: 34px;
+    margin-bottom: 24px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item-3 {
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-height: 500px) {
+  .surprise-page[data-theme='lanterns-of-love'] .scene-experience {
+    padding: 58px 16px 10px;
+  }
+
+  .scene-items-lanterns-of-love {
+    gap: 10px 18px;
+    padding-bottom: 10px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item {
+    width: 58px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item-1,
+  .scene-items-lanterns-of-love .scene-item-3 {
+    margin-bottom: 4px;
+  }
+
+  .scene-items-lanterns-of-love .scene-item-2 {
+    margin-bottom: 14px;
   }
 }
 
@@ -5380,10 +5442,357 @@ a:hover {
   pointer-events: none;
 }
 
+/* ==========================================================================
+   Our Little Universe (Friendship)
+   ========================================================================== */
+.scene-items-our-little-universe {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.universe-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
 @media (max-width: 720px) {
-  .charms-stage-box {
+  .charms-stage-box,
+  .universe-stage-box {
     width: 100vw;
     height: auto;
+  }
+}
+
+.universe-stage-img,
+.universe-bloom-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.universe-bloom-img {
+  z-index: 1;
+  transition: opacity 0.9s ease;
+}
+
+.universe-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.universe-hotspot {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.universe-hotspot-1 {
+  left: 29.5%;
+  top: 67.5%;
+  width: 7.2%;
+  height: 10.5%;
+}
+
+.universe-hotspot-2 {
+  left: 39.1%;
+  top: 69.5%;
+  width: 7.2%;
+  height: 10.5%;
+}
+
+.universe-hotspot-3 {
+  left: 61.5%;
+  top: 71.5%;
+  width: 7.2%;
+  height: 10.5%;
+}
+
+.universe-charm-glow {
+  position: absolute;
+  inset: -35%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 152, 0.85), rgba(244, 188, 92, 0.36) 52%, rgba(244, 188, 92, 0) 76%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.universe-hotspot:hover:not(:disabled) .universe-charm-glow,
+.universe-hotspot:focus-visible .universe-charm-glow {
+  opacity: 0.45;
+}
+
+.universe-hotspot:focus-visible {
+  outline: 2px solid rgba(255, 226, 152, 0.85);
+  outline-offset: 2px;
+}
+
+.universe-hotspot.is-glowing .universe-charm-glow {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Our Secret Language (Friendship)
+   ========================================================================== */
+.scene-items-our-secret-language {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.secret-stage-box {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+
+.secret-stage-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.65s ease;
+}
+
+.secret-stage-img.is-visible {
+  opacity: 1;
+}
+
+.secret-spark-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.secret-tap-area {
+  position: absolute;
+  left: 18%;
+  top: 22%;
+  width: 64%;
+  height: 54%;
+  z-index: 3;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.secret-steps-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 4.5%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(94%, 560px);
+}
+
+.secret-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 207, 142, 0.35);
+  background: rgba(18, 11, 7, 0.72);
+  color: rgba(253, 244, 234, 0.65);
+  font-size: 0.88rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.secret-step-btn.is-current {
+  border-color: rgba(244, 207, 142, 0.9);
+  background: rgba(42, 24, 12, 0.86);
+  color: #fdf4ea;
+  box-shadow: 0 0 22px rgba(244, 196, 112, 0.42);
+  cursor: pointer;
+}
+
+.secret-step-btn.is-current:hover,
+.secret-step-btn.is-current:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(244, 196, 112, 0.65);
+}
+
+.secret-step-btn.is-collected {
+  border-color: rgba(244, 207, 142, 0.65);
+  background: rgba(244, 207, 142, 0.2);
+  color: #f4cf8e;
+}
+
+.secret-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(244, 207, 142, 0.18);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .secret-stage-box {
+    width: 100vw;
+    height: auto;
+  }
+
+  .secret-steps-bar {
+    bottom: -56px;
+    gap: 6px;
+  }
+
+  .secret-step-btn {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+}
+
+/* ==========================================================================
+   Diya Glow (Festival)
+   ========================================================================== */
+.scene-items-diya-glow {
+  position: relative;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 24px 56px;
+  padding-bottom: clamp(28px, 8vh, 84px);
+}
+
+.diya-fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.diya-btn {
+  position: relative;
+  z-index: 2;
+  width: clamp(108px, 17vw, 164px);
+  aspect-ratio: 640 / 474;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.diya-btn:hover:not(:disabled),
+.diya-btn:focus-visible {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.diya-img-off,
+.diya-img-on {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.55s ease;
+}
+
+.diya-img-off {
+  opacity: 1;
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55));
+}
+
+.diya-img-on {
+  opacity: 0;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 22px rgba(255, 176, 68, 0.65));
+}
+
+.diya-btn.is-lit .diya-img-off {
+  opacity: 0;
+}
+
+.diya-btn.is-lit .diya-img-on {
+  opacity: 1;
+}
+
+.diya-warm-glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 145%;
+  height: 145%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 210, 112, 0.72), rgba(255, 148, 42, 0.28) 48%, rgba(255, 148, 42, 0) 74%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+
+.diya-btn.is-lit .diya-warm-glow {
+  opacity: 1;
+  animation: diya-flicker 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes diya-flicker {
+  0% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  100% {
+    opacity: 0.86;
+    transform: translate(-50%, -50%) scale(1.01);
+  }
+}
+
+@media (max-width: 640px) {
+  .scene-items-diya-glow {
+    gap: 14px 18px;
+    padding-bottom: clamp(24px, 6vh, 48px);
+  }
+
+  .diya-btn {
+    width: 92px;
   }
 }
 
