@@ -196,6 +196,48 @@
         'Some friendships are meant to last a lifetime — ours is one of them.',
       ],
     },
+    'our-little-universe': {
+      label: 'Our Little Universe',
+      occasion: 'Friendship',
+      backUrl: 'friendship.html',
+      pageTitle: 'A Friendship Surprise — Memora',
+      totalItems: 3,
+      instruction: 'Tap each glowing charm on the tree to bring it into bloom',
+      itemLabels: ['Laughter', 'Trust', 'Memories'],
+      defaultWishes: [
+        'For every inside joke and laugh that turned ordinary days into magic.',
+        'For always being the safe place I can turn to without hesitation.',
+        'For all the memories we have made — and the universe still ahead of us.',
+      ],
+    },
+    'our-secret-language': {
+      label: 'Our Secret Language',
+      occasion: 'Friendship',
+      backUrl: 'friendship.html',
+      pageTitle: 'A Friendship Surprise — Memora',
+      totalItems: 3,
+      instruction: 'Tap Fist Bump to begin your secret handshake',
+      itemLabels: ['Fist Bump', 'High Five', 'Pinky Lock'],
+      defaultWishes: [
+        'That unspoken look we share before we both burst out laughing.',
+        'Celebrating every win together — big or ridiculously small.',
+        'No matter how much time passes, our secret language never fades.',
+      ],
+    },
+    'diya-glow': {
+      label: 'Diya Glow',
+      occasion: 'Festival',
+      backUrl: 'festival.html',
+      pageTitle: 'A Festival Surprise — Memora',
+      totalItems: 3,
+      instruction: 'Tap each diya on the courtyard floor to light it',
+      itemLabels: ['First earthen diya', 'Second earthen diya', 'Third earthen diya'],
+      defaultWishes: [
+        'May every corner of your home glow with warmth, peace, and quiet joy.',
+        'Wishing you bright moments, cherished laughter, and light that stays.',
+        'May this festive season bring new hope and lasting happiness.',
+      ],
+    },
   };
 
   var DEFAULT_DATA = {
@@ -308,6 +350,7 @@
       gardenMonogram.textContent = (data.name.charAt(0) || 'M').toUpperCase();
     }
 
+    var itemCount = 3;
     var collected = [false, false, false];
     var activeIdx = -1;
     var lastTriggerBtn = null;
@@ -448,9 +491,6 @@
       }
       collected = [];
       for (var ri = 0; ri < itemCount; ri++) collected.push(false);
-      usedKeys = [false, false, false];
-      selectedKeyIdx = -1;
-      isUnlockingBox = false;
       activeIdx = -1;
       updateGardenCounter();
       if (gardenPrompt) gardenPrompt.textContent = 'Click the butterflies to collect them';
@@ -1112,6 +1152,113 @@
       starConstellationRafId = requestAnimationFrame(step);
     }
 
+    function getLanternHeartLayout() {
+      var areaRect = sceneFlightArea
+        ? sceneFlightArea.getBoundingClientRect()
+        : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+      var hudEl = sceneExp ? sceneExp.querySelector('.garden-hud') : null;
+      var hudBottom = hudEl ? hudEl.getBoundingClientRect().bottom : 0;
+      var seaY = window.innerHeight * 0.64;
+
+      var skyTop = Math.max(10, hudBottom - areaRect.top + 14);
+      var skyBottom = Math.max(skyTop + 90, Math.min(areaRect.height - 14, seaY - areaRect.top - 10));
+      var availH = skyBottom - skyTop;
+      var availW = Math.max(160, areaRect.width - 28);
+
+      var s = Math.min((availW * 0.72) / 32, (availH * 0.76) / 29, 10.5);
+      var cx = areaRect.width / 2;
+      var cy = skyTop + availH * 0.44;
+
+      function heartPt(t) {
+        return {
+          x: cx + 16 * s * Math.pow(Math.sin(t), 3),
+          y: cy - s * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)),
+        };
+      }
+
+      return {
+        areaRect: areaRect,
+        s: s,
+        cx: cx,
+        cy: cy,
+        heartPt: heartPt,
+        targets: [heartPt(-0.95), heartPt(Math.PI), heartPt(0.95)],
+      };
+    }
+
+    function moveLanternToHeart(btn, idx) {
+      if (!btn) return;
+      var layout = getLanternHeartLayout();
+      var btnRect = btn.getBoundingClientRect();
+      var curCx = btnRect.left + btnRect.width / 2 - layout.areaRect.left;
+      var curCy = btnRect.top + btnRect.height / 2 - layout.areaRect.top;
+      var target = layout.targets[idx] || layout.targets[0];
+      var dx = target.x - curCx;
+      var dy = target.y - curCy;
+      var targetScale = Math.max(0.42, Math.min(0.66, (layout.s * 6.5) / (btnRect.width || 80)));
+
+      btn.style.transform =
+        'translate3d(' + Math.round(dx) + 'px, ' + Math.round(dy) + 'px, 0) scale(' + targetScale.toFixed(3) + ')';
+    }
+
+    function drawLanternHeart() {
+      var cvs = sceneFlightArea ? sceneFlightArea.querySelector('.lantern-heart-canvas') : null;
+      if (!cvs) return;
+      var layout = getLanternHeartLayout();
+      cvs.width = Math.max(1, Math.round(layout.areaRect.width));
+      cvs.height = Math.max(1, Math.round(layout.areaRect.height));
+      var c = cvs.getContext('2d');
+      if (!c) return;
+
+      var totalSteps = 120;
+      var duration = isReduced() ? 10 : 1250;
+      var start = performance.now();
+
+      function render(now) {
+        var progress = Math.min(1, (now - start) / duration);
+        var eased = 1 - Math.pow(1 - progress, 2);
+        var maxStep = Math.max(1, Math.floor(eased * totalSteps));
+
+        c.clearRect(0, 0, cvs.width, cvs.height);
+        c.save();
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+
+        function traceHeart() {
+          c.beginPath();
+          var p0 = layout.heartPt(0);
+          c.moveTo(p0.x, p0.y);
+          for (var i = 1; i <= maxStep; i++) {
+            var t = (Math.PI * 2 * i) / totalSteps;
+            var pt = layout.heartPt(t);
+            c.lineTo(pt.x, pt.y);
+          }
+        }
+
+        // Soft golden glow halo
+        c.strokeStyle = 'rgba(255, 196, 100, 0.32)';
+        c.lineWidth = 5;
+        c.shadowColor = 'rgba(255, 198, 96, 0.95)';
+        c.shadowBlur = 16;
+        traceHeart();
+        c.stroke();
+
+        // Thin glowing golden heart outline
+        c.strokeStyle = 'rgba(255, 226, 152, 0.94)';
+        c.lineWidth = 1.8;
+        c.shadowBlur = 10;
+        traceHeart();
+        c.stroke();
+        c.restore();
+
+        if (progress < 1) {
+          domeSparkleRafIds.push(requestAnimationFrame(render));
+        }
+      }
+
+      domeSparkleRafIds.push(requestAnimationFrame(render));
+    }
+
     function triggerHourglassSparkles(btn) {
       if (isReduced()) return;
       var cvs = btn ? btn.querySelector('.hourglass-sparkles-canvas') : null;
@@ -1330,6 +1477,669 @@
 
       stageBox.appendChild(layer);
       sceneFlightArea.appendChild(stageBox);
+    }
+
+    function triggerSecretSpark(cvs, isBurst) {
+      if (!cvs) return;
+      var c = cvs.getContext('2d');
+      if (!c) return;
+      var w = cvs.width;
+      var h = cvs.height;
+      var cx = w * 0.5;
+      var cy = h * 0.5;
+      var count = isBurst ? 46 : 22;
+      var pts = [];
+      for (var i = 0; i < count; i++) {
+        var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        var spd = (isBurst ? 3.5 : 2.2) + Math.random() * (isBurst ? 7.5 : 4.2);
+        pts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: (isBurst ? 2.4 : 1.8) + Math.random() * (isBurst ? 3.6 : 2.4),
+          life: 1,
+          decay: isBurst ? 0.016 + Math.random() * 0.014 : 0.028 + Math.random() * 0.018,
+        });
+      }
+      var start = performance.now();
+      function tick(now) {
+        c.clearRect(0, 0, w, h);
+        var alive = false;
+        if (isBurst) {
+          var elapsed = (now - start) / 700;
+          if (elapsed < 1) {
+            var rad = 60 + elapsed * (w * 0.42);
+            var grad = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+            grad.addColorStop(0, 'rgba(255, 245, 206, ' + (0.68 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(0.5, 'rgba(255, 210, 118, ' + (0.36 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(255, 210, 118, 0)');
+            c.fillStyle = grad;
+            c.fillRect(0, 0, w, h);
+          }
+        }
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j];
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = '#fff1c4';
+          c.shadowColor = 'rgba(255, 206, 108, 0.98)';
+          c.shadowBlur = isBurst ? 16 : 10;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (alive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        } else {
+          c.clearRect(0, 0, w, h);
+        }
+      }
+      if (!isReduced()) {
+        domeSparkleRafIds.push(requestAnimationFrame(tick));
+      }
+    }
+
+    function buildSecretLanguageScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'secret-stage-box';
+
+      var photoPaths = [
+        'images/themes/shake-1.jpg',
+        'images/themes/shake-2.jpg',
+        'images/themes/shake-3.jpg',
+      ];
+      var photoEls = [];
+      for (var p = 0; p < 3; p++) {
+        var img = document.createElement('img');
+        img.className = 'secret-stage-img' + (p === 0 ? ' is-visible' : '');
+        img.src = photoPaths[p];
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        stageBox.appendChild(img);
+        photoEls.push(img);
+      }
+
+      var sparkCvs = document.createElement('canvas');
+      sparkCvs.className = 'secret-spark-canvas';
+      sparkCvs.width = 1280;
+      sparkCvs.height = 720;
+      sparkCvs.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(sparkCvs);
+
+      var stepsBar = document.createElement('div');
+      stepsBar.className = 'secret-steps-bar';
+
+      var stepBtns = [];
+      var currentStep = 0;
+
+      function activateStep(idx) {
+        if (idx !== currentStep || collected[idx]) return;
+        activeIdx = idx;
+        lastBtn = stepBtns[idx];
+
+        for (var j = 0; j < photoEls.length; j++) {
+          photoEls[j].classList.toggle('is-visible', j === idx);
+        }
+        triggerSecretSpark(sparkCvs, false);
+
+        var stepTitle = theme.itemLabels[idx] || ('Step ' + (idx + 1));
+        if (sceneModalTitle) sceneModalTitle.textContent = stepTitle;
+        if (sceneModalMsg) {
+          sceneModalMsg.textContent =
+            data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+        }
+        if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+        setTimeout(function () {
+          if (sceneWishModal) sceneWishModal.hidden = false;
+          if (sceneModalClose) sceneModalClose.focus();
+        }, isReduced() ? 20 : 420);
+      }
+
+      var tapArea = document.createElement('button');
+      tapArea.type = 'button';
+      tapArea.className = 'secret-tap-area';
+      tapArea.setAttribute('aria-label', 'Tap to perform current handshake step');
+      tapArea.addEventListener('click', function () {
+        activateStep(currentStep);
+      });
+      stageBox.appendChild(tapArea);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var label = theme.itemLabels[idx];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'scene-item secret-step-btn scene-item-' + (idx + 1) + (idx === 0 ? ' is-current' : '');
+          btn.disabled = idx !== 0;
+          btn.innerHTML = '<span class="secret-step-num">' + (idx + 1) + '</span><span>' + label + '</span>';
+          btn.addEventListener('click', function () {
+            activateStep(idx);
+          });
+          stepsBar.appendChild(btn);
+          stepBtns.push(btn);
+        })(i);
+      }
+
+      stageBox._advanceSecretStep = function (completedIdx) {
+        var next = completedIdx + 1;
+        currentStep = next;
+        if (next < 3) {
+          for (var j = 0; j < photoEls.length; j++) {
+            photoEls[j].classList.toggle('is-visible', j === next);
+          }
+          if (stepBtns[next]) {
+            stepBtns[next].disabled = false;
+            stepBtns[next].classList.add('is-current');
+          }
+          if (scenePrompt) {
+            scenePrompt.textContent = 'Tap ' + theme.itemLabels[next] + ' next';
+          }
+        } else {
+          tapArea.disabled = true;
+        }
+      };
+
+      stageBox._triggerFinalBurst = function () {
+        stageBox.classList.add('is-golden-burst');
+        triggerSecretSpark(sparkCvs, true);
+      };
+
+      stageBox.appendChild(stepsBar);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function launchDiyaFireworks() {
+      var cvs = sceneFlightArea ? sceneFlightArea.querySelector('.diya-fireworks-canvas') : null;
+      if (!cvs || isReduced()) return;
+      var box = sceneFlightArea.getBoundingClientRect();
+      cvs.width = Math.max(1, Math.round(box.width));
+      cvs.height = Math.max(1, Math.round(box.height));
+      var c = cvs.getContext('2d');
+      if (!c) return;
+
+      var w = cvs.width;
+      var h = cvs.height;
+      var bursts = [
+        { cx: w * 0.28, cy: h * 0.22, delay: 0, colors: ['#ffd87a', '#ff9d3b', '#fff3cc'] },
+        { cx: w * 0.68, cy: h * 0.18, delay: 280, colors: ['#ffca62', '#ff6e7f', '#fff4d4'] },
+        { cx: w * 0.48, cy: h * 0.15, delay: 560, colors: ['#ffe596', '#ffaa48', '#ffffff'] },
+      ];
+      var particles = [];
+      for (var b = 0; b < bursts.length; b++) {
+        var br = bursts[b];
+        for (var i = 0; i < 34; i++) {
+          var ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+          var spd = 1.6 + Math.random() * 3.4;
+          particles.push({
+            x: br.cx,
+            y: br.cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 2.2,
+            color: br.colors[i % br.colors.length],
+            delay: br.delay,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.01,
+          });
+        }
+      }
+
+      var start = performance.now();
+      function tick(now) {
+        var elapsed = now - start;
+        c.clearRect(0, 0, w, h);
+        var anyAlive = false;
+        for (var j = 0; j < particles.length; j++) {
+          var p = particles[j];
+          if (elapsed < p.delay) {
+            anyAlive = true;
+            continue;
+          }
+          if (p.life <= 0) continue;
+          anyAlive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = p.color;
+          c.shadowColor = p.color;
+          c.shadowBlur = 12;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (anyAlive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        }
+      }
+      domeSparkleRafIds.push(requestAnimationFrame(tick));
+    }
+
+    function buildDiyaGlowScene() {
+      var fwCvs = document.createElement('canvas');
+      fwCvs.className = 'diya-fireworks-canvas';
+      fwCvs.setAttribute('aria-hidden', 'true');
+      sceneFlightArea.appendChild(fwCvs);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item scene-item-' + (idx + 1) + ' diya-btn';
+          btn.setAttribute('aria-label', theme.itemLabels[idx] + ' — tap to light');
+          btn.innerHTML =
+            '<span class="diya-warm-glow" aria-hidden="true"></span>' +
+            '<img class="diya-img-off" src="images/themes/diya-off-clear.png" alt="">' +
+            '<img class="diya-img-on" src="images/themes/diya-on-clear.png" alt="">';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            btn.classList.add('is-lit');
+
+            if (sceneModalTitle) sceneModalTitle.textContent = 'Festive Wish';
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          sceneFlightArea.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function buildUniverseScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'universe-stage-box';
+
+      var bgImg = document.createElement('img');
+      bgImg.className = 'universe-stage-img';
+      bgImg.src = 'images/themes/friend-tree.jpg';
+      bgImg.alt = '';
+      bgImg.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(bgImg);
+
+      var bloomImg = document.createElement('img');
+      bloomImg.className = 'universe-bloom-img';
+      bloomImg.src = 'images/themes/friend-tree-bloom.jpg';
+      bloomImg.alt = '';
+      bloomImg.setAttribute('aria-hidden', 'true');
+      bloomImg.style.opacity = '0';
+      stageBox.appendChild(bloomImg);
+
+      var layer = document.createElement('div');
+      layer.className = 'universe-hotspots-layer';
+
+      var tappedCount = 0;
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var charmTitle = theme.itemLabels[idx] || ('Charm ' + (idx + 1));
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item universe-hotspot universe-hotspot-' + (idx + 1) + ' scene-item-' + (idx + 1);
+          btn.setAttribute('aria-label', charmTitle + ' — tap to reveal memory');
+          btn.innerHTML =
+            '<span class="universe-charm-glow" aria-hidden="true"></span>' +
+            '<canvas class="charm-sparkles-canvas" width="220" height="220" aria-hidden="true"></canvas>';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            if (!btn.classList.contains('is-glowing')) {
+              tappedCount = Math.min(3, tappedCount + 1);
+              bloomImg.style.opacity = (tappedCount / 3).toFixed(3);
+            }
+            btn.classList.add('is-glowing');
+            startCharmSparkles(btn);
+
+            if (sceneModalTitle) {
+              sceneModalTitle.textContent = charmTitle;
+            }
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            var itemPhoto = data.wishPhotos && data.wishPhotos[idx];
+            if (sceneModalPhotoWrap && sceneModalPhoto && itemPhoto) {
+              sceneModalPhoto.src = itemPhoto;
+              sceneModalPhotoWrap.hidden = false;
+            } else if (sceneModalPhotoWrap) {
+              sceneModalPhotoWrap.hidden = true;
+            }
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          layer.appendChild(btn);
+        })(i);
+      }
+
+      stageBox.appendChild(layer);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function triggerSecretSpark(cvs, isBurst) {
+      if (!cvs) return;
+      var c = cvs.getContext('2d');
+      if (!c) return;
+      var w = cvs.width;
+      var h = cvs.height;
+      var cx = w * 0.5;
+      var cy = h * 0.5;
+      var count = isBurst ? 46 : 22;
+      var pts = [];
+      for (var i = 0; i < count; i++) {
+        var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        var spd = (isBurst ? 3.5 : 2.2) + Math.random() * (isBurst ? 7.5 : 4.2);
+        pts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: (isBurst ? 2.4 : 1.8) + Math.random() * (isBurst ? 3.6 : 2.4),
+          life: 1,
+          decay: isBurst ? 0.016 + Math.random() * 0.014 : 0.028 + Math.random() * 0.018,
+        });
+      }
+      var start = performance.now();
+      function tick(now) {
+        c.clearRect(0, 0, w, h);
+        var alive = false;
+        if (isBurst) {
+          var elapsed = (now - start) / 700;
+          if (elapsed < 1) {
+            var rad = 60 + elapsed * (w * 0.42);
+            var grad = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+            grad.addColorStop(0, 'rgba(255, 245, 206, ' + (0.68 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(0.5, 'rgba(255, 210, 118, ' + (0.36 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(255, 210, 118, 0)');
+            c.fillStyle = grad;
+            c.fillRect(0, 0, w, h);
+          }
+        }
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j];
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = '#fff1c4';
+          c.shadowColor = 'rgba(255, 206, 108, 0.98)';
+          c.shadowBlur = isBurst ? 16 : 10;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (alive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        } else {
+          c.clearRect(0, 0, w, h);
+        }
+      }
+      if (!isReduced()) {
+        domeSparkleRafIds.push(requestAnimationFrame(tick));
+      }
+    }
+
+    function buildSecretLanguageScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'secret-stage-box';
+
+      var photoPaths = [
+        'images/themes/shake-1.jpg',
+        'images/themes/shake-2.jpg',
+        'images/themes/shake-3.jpg',
+      ];
+      var photoEls = [];
+      for (var p = 0; p < 3; p++) {
+        var img = document.createElement('img');
+        img.className = 'secret-stage-img' + (p === 0 ? ' is-visible' : '');
+        img.src = photoPaths[p];
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        stageBox.appendChild(img);
+        photoEls.push(img);
+      }
+
+      var sparkCvs = document.createElement('canvas');
+      sparkCvs.className = 'secret-spark-canvas';
+      sparkCvs.width = 1280;
+      sparkCvs.height = 720;
+      sparkCvs.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(sparkCvs);
+
+      var stepsBar = document.createElement('div');
+      stepsBar.className = 'secret-steps-bar';
+
+      var stepBtns = [];
+      var currentStep = 0;
+
+      function activateStep(idx) {
+        if (idx !== currentStep || collected[idx]) return;
+        activeIdx = idx;
+        lastBtn = stepBtns[idx];
+
+        for (var j = 0; j < photoEls.length; j++) {
+          photoEls[j].classList.toggle('is-visible', j === idx);
+        }
+        triggerSecretSpark(sparkCvs, false);
+
+        var stepTitle = theme.itemLabels[idx] || ('Step ' + (idx + 1));
+        if (sceneModalTitle) sceneModalTitle.textContent = stepTitle;
+        if (sceneModalMsg) {
+          sceneModalMsg.textContent =
+            data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+        }
+        if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+        setTimeout(function () {
+          if (sceneWishModal) sceneWishModal.hidden = false;
+          if (sceneModalClose) sceneModalClose.focus();
+        }, isReduced() ? 20 : 420);
+      }
+
+      var tapArea = document.createElement('button');
+      tapArea.type = 'button';
+      tapArea.className = 'secret-tap-area';
+      tapArea.setAttribute('aria-label', 'Tap to perform current handshake step');
+      tapArea.addEventListener('click', function () {
+        activateStep(currentStep);
+      });
+      stageBox.appendChild(tapArea);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var label = theme.itemLabels[idx];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'scene-item secret-step-btn scene-item-' + (idx + 1) + (idx === 0 ? ' is-current' : '');
+          btn.disabled = idx !== 0;
+          btn.innerHTML = '<span class="secret-step-num">' + (idx + 1) + '</span><span>' + label + '</span>';
+          btn.addEventListener('click', function () {
+            activateStep(idx);
+          });
+          stepsBar.appendChild(btn);
+          stepBtns.push(btn);
+        })(i);
+      }
+
+      stageBox._advanceSecretStep = function (completedIdx) {
+        var next = completedIdx + 1;
+        currentStep = next;
+        if (next < 3) {
+          for (var j = 0; j < photoEls.length; j++) {
+            photoEls[j].classList.toggle('is-visible', j === next);
+          }
+          if (stepBtns[next]) {
+            stepBtns[next].disabled = false;
+            stepBtns[next].classList.add('is-current');
+          }
+          if (scenePrompt) {
+            scenePrompt.textContent = 'Tap ' + theme.itemLabels[next] + ' next';
+          }
+        } else {
+          tapArea.disabled = true;
+        }
+      };
+
+      stageBox._triggerFinalBurst = function () {
+        stageBox.classList.add('is-golden-burst');
+        triggerSecretSpark(sparkCvs, true);
+      };
+
+      stageBox.appendChild(stepsBar);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function launchDiyaFireworks() {
+      var cvs = sceneFlightArea ? sceneFlightArea.querySelector('.diya-fireworks-canvas') : null;
+      if (!cvs || isReduced()) return;
+      var box = sceneFlightArea.getBoundingClientRect();
+      cvs.width = Math.max(1, Math.round(box.width));
+      cvs.height = Math.max(1, Math.round(box.height));
+      var c = cvs.getContext('2d');
+      if (!c) return;
+
+      var w = cvs.width;
+      var h = cvs.height;
+      var bursts = [
+        { cx: w * 0.28, cy: h * 0.22, delay: 0, colors: ['#ffd87a', '#ff9d3b', '#fff3cc'] },
+        { cx: w * 0.68, cy: h * 0.18, delay: 280, colors: ['#ffca62', '#ff6e7f', '#fff4d4'] },
+        { cx: w * 0.48, cy: h * 0.15, delay: 560, colors: ['#ffe596', '#ffaa48', '#ffffff'] },
+      ];
+      var particles = [];
+      for (var b = 0; b < bursts.length; b++) {
+        var br = bursts[b];
+        for (var i = 0; i < 34; i++) {
+          var ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+          var spd = 1.6 + Math.random() * 3.4;
+          particles.push({
+            x: br.cx,
+            y: br.cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 2.2,
+            color: br.colors[i % br.colors.length],
+            delay: br.delay,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.01,
+          });
+        }
+      }
+
+      var start = performance.now();
+      function tick(now) {
+        var elapsed = now - start;
+        c.clearRect(0, 0, w, h);
+        var anyAlive = false;
+        for (var j = 0; j < particles.length; j++) {
+          var p = particles[j];
+          if (elapsed < p.delay) {
+            anyAlive = true;
+            continue;
+          }
+          if (p.life <= 0) continue;
+          anyAlive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = p.color;
+          c.shadowColor = p.color;
+          c.shadowBlur = 12;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (anyAlive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        }
+      }
+      domeSparkleRafIds.push(requestAnimationFrame(tick));
+    }
+
+    function buildDiyaGlowScene() {
+      var fwCvs = document.createElement('canvas');
+      fwCvs.className = 'diya-fireworks-canvas';
+      fwCvs.setAttribute('aria-hidden', 'true');
+      sceneFlightArea.appendChild(fwCvs);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item scene-item-' + (idx + 1) + ' diya-btn';
+          btn.setAttribute('aria-label', theme.itemLabels[idx] + ' — tap to light');
+          btn.innerHTML =
+            '<span class="diya-warm-glow" aria-hidden="true"></span>' +
+            '<img class="diya-img-off" src="images/themes/diya-off-clear.png" alt="">' +
+            '<img class="diya-img-on" src="images/themes/diya-on-clear.png" alt="">';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            btn.classList.add('is-lit');
+
+            if (sceneModalTitle) sceneModalTitle.textContent = 'Festive Wish';
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          sceneFlightArea.appendChild(btn);
+        })(i);
+      }
     }
 
     function buildPeaPodScene() {
@@ -1643,6 +2453,669 @@
       sceneFlightArea.appendChild(stageBox);
     }
 
+    function triggerSecretSpark(cvs, isBurst) {
+      if (!cvs) return;
+      var c = cvs.getContext('2d');
+      if (!c) return;
+      var w = cvs.width;
+      var h = cvs.height;
+      var cx = w * 0.5;
+      var cy = h * 0.5;
+      var count = isBurst ? 46 : 22;
+      var pts = [];
+      for (var i = 0; i < count; i++) {
+        var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        var spd = (isBurst ? 3.5 : 2.2) + Math.random() * (isBurst ? 7.5 : 4.2);
+        pts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: (isBurst ? 2.4 : 1.8) + Math.random() * (isBurst ? 3.6 : 2.4),
+          life: 1,
+          decay: isBurst ? 0.016 + Math.random() * 0.014 : 0.028 + Math.random() * 0.018,
+        });
+      }
+      var start = performance.now();
+      function tick(now) {
+        c.clearRect(0, 0, w, h);
+        var alive = false;
+        if (isBurst) {
+          var elapsed = (now - start) / 700;
+          if (elapsed < 1) {
+            var rad = 60 + elapsed * (w * 0.42);
+            var grad = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+            grad.addColorStop(0, 'rgba(255, 245, 206, ' + (0.68 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(0.5, 'rgba(255, 210, 118, ' + (0.36 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(255, 210, 118, 0)');
+            c.fillStyle = grad;
+            c.fillRect(0, 0, w, h);
+          }
+        }
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j];
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = '#fff1c4';
+          c.shadowColor = 'rgba(255, 206, 108, 0.98)';
+          c.shadowBlur = isBurst ? 16 : 10;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (alive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        } else {
+          c.clearRect(0, 0, w, h);
+        }
+      }
+      if (!isReduced()) {
+        domeSparkleRafIds.push(requestAnimationFrame(tick));
+      }
+    }
+
+    function buildSecretLanguageScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'secret-stage-box';
+
+      var photoPaths = [
+        'images/themes/shake-1.jpg',
+        'images/themes/shake-2.jpg',
+        'images/themes/shake-3.jpg',
+      ];
+      var photoEls = [];
+      for (var p = 0; p < 3; p++) {
+        var img = document.createElement('img');
+        img.className = 'secret-stage-img' + (p === 0 ? ' is-visible' : '');
+        img.src = photoPaths[p];
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        stageBox.appendChild(img);
+        photoEls.push(img);
+      }
+
+      var sparkCvs = document.createElement('canvas');
+      sparkCvs.className = 'secret-spark-canvas';
+      sparkCvs.width = 1280;
+      sparkCvs.height = 720;
+      sparkCvs.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(sparkCvs);
+
+      var stepsBar = document.createElement('div');
+      stepsBar.className = 'secret-steps-bar';
+
+      var stepBtns = [];
+      var currentStep = 0;
+
+      function activateStep(idx) {
+        if (idx !== currentStep || collected[idx]) return;
+        activeIdx = idx;
+        lastBtn = stepBtns[idx];
+
+        for (var j = 0; j < photoEls.length; j++) {
+          photoEls[j].classList.toggle('is-visible', j === idx);
+        }
+        triggerSecretSpark(sparkCvs, false);
+
+        var stepTitle = theme.itemLabels[idx] || ('Step ' + (idx + 1));
+        if (sceneModalTitle) sceneModalTitle.textContent = stepTitle;
+        if (sceneModalMsg) {
+          sceneModalMsg.textContent =
+            data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+        }
+        if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+        setTimeout(function () {
+          if (sceneWishModal) sceneWishModal.hidden = false;
+          if (sceneModalClose) sceneModalClose.focus();
+        }, isReduced() ? 20 : 420);
+      }
+
+      var tapArea = document.createElement('button');
+      tapArea.type = 'button';
+      tapArea.className = 'secret-tap-area';
+      tapArea.setAttribute('aria-label', 'Tap to perform current handshake step');
+      tapArea.addEventListener('click', function () {
+        activateStep(currentStep);
+      });
+      stageBox.appendChild(tapArea);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var label = theme.itemLabels[idx];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'scene-item secret-step-btn scene-item-' + (idx + 1) + (idx === 0 ? ' is-current' : '');
+          btn.disabled = idx !== 0;
+          btn.innerHTML = '<span class="secret-step-num">' + (idx + 1) + '</span><span>' + label + '</span>';
+          btn.addEventListener('click', function () {
+            activateStep(idx);
+          });
+          stepsBar.appendChild(btn);
+          stepBtns.push(btn);
+        })(i);
+      }
+
+      stageBox._advanceSecretStep = function (completedIdx) {
+        var next = completedIdx + 1;
+        currentStep = next;
+        if (next < 3) {
+          for (var j = 0; j < photoEls.length; j++) {
+            photoEls[j].classList.toggle('is-visible', j === next);
+          }
+          if (stepBtns[next]) {
+            stepBtns[next].disabled = false;
+            stepBtns[next].classList.add('is-current');
+          }
+          if (scenePrompt) {
+            scenePrompt.textContent = 'Tap ' + theme.itemLabels[next] + ' next';
+          }
+        } else {
+          tapArea.disabled = true;
+        }
+      };
+
+      stageBox._triggerFinalBurst = function () {
+        stageBox.classList.add('is-golden-burst');
+        triggerSecretSpark(sparkCvs, true);
+      };
+
+      stageBox.appendChild(stepsBar);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function launchDiyaFireworks() {
+      var cvs = sceneFlightArea ? sceneFlightArea.querySelector('.diya-fireworks-canvas') : null;
+      if (!cvs || isReduced()) return;
+      var box = sceneFlightArea.getBoundingClientRect();
+      cvs.width = Math.max(1, Math.round(box.width));
+      cvs.height = Math.max(1, Math.round(box.height));
+      var c = cvs.getContext('2d');
+      if (!c) return;
+
+      var w = cvs.width;
+      var h = cvs.height;
+      var bursts = [
+        { cx: w * 0.28, cy: h * 0.22, delay: 0, colors: ['#ffd87a', '#ff9d3b', '#fff3cc'] },
+        { cx: w * 0.68, cy: h * 0.18, delay: 280, colors: ['#ffca62', '#ff6e7f', '#fff4d4'] },
+        { cx: w * 0.48, cy: h * 0.15, delay: 560, colors: ['#ffe596', '#ffaa48', '#ffffff'] },
+      ];
+      var particles = [];
+      for (var b = 0; b < bursts.length; b++) {
+        var br = bursts[b];
+        for (var i = 0; i < 34; i++) {
+          var ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+          var spd = 1.6 + Math.random() * 3.4;
+          particles.push({
+            x: br.cx,
+            y: br.cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 2.2,
+            color: br.colors[i % br.colors.length],
+            delay: br.delay,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.01,
+          });
+        }
+      }
+
+      var start = performance.now();
+      function tick(now) {
+        var elapsed = now - start;
+        c.clearRect(0, 0, w, h);
+        var anyAlive = false;
+        for (var j = 0; j < particles.length; j++) {
+          var p = particles[j];
+          if (elapsed < p.delay) {
+            anyAlive = true;
+            continue;
+          }
+          if (p.life <= 0) continue;
+          anyAlive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = p.color;
+          c.shadowColor = p.color;
+          c.shadowBlur = 12;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (anyAlive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        }
+      }
+      domeSparkleRafIds.push(requestAnimationFrame(tick));
+    }
+
+    function buildDiyaGlowScene() {
+      var fwCvs = document.createElement('canvas');
+      fwCvs.className = 'diya-fireworks-canvas';
+      fwCvs.setAttribute('aria-hidden', 'true');
+      sceneFlightArea.appendChild(fwCvs);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item scene-item-' + (idx + 1) + ' diya-btn';
+          btn.setAttribute('aria-label', theme.itemLabels[idx] + ' — tap to light');
+          btn.innerHTML =
+            '<span class="diya-warm-glow" aria-hidden="true"></span>' +
+            '<img class="diya-img-off" src="images/themes/diya-off-clear.png" alt="">' +
+            '<img class="diya-img-on" src="images/themes/diya-on-clear.png" alt="">';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            btn.classList.add('is-lit');
+
+            if (sceneModalTitle) sceneModalTitle.textContent = 'Festive Wish';
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          sceneFlightArea.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function buildUniverseScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'universe-stage-box';
+
+      var bgImg = document.createElement('img');
+      bgImg.className = 'universe-stage-img';
+      bgImg.src = 'images/themes/friend-tree.jpg';
+      bgImg.alt = '';
+      bgImg.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(bgImg);
+
+      var bloomImg = document.createElement('img');
+      bloomImg.className = 'universe-bloom-img';
+      bloomImg.src = 'images/themes/friend-tree-bloom.jpg';
+      bloomImg.alt = '';
+      bloomImg.setAttribute('aria-hidden', 'true');
+      bloomImg.style.opacity = '0';
+      stageBox.appendChild(bloomImg);
+
+      var layer = document.createElement('div');
+      layer.className = 'universe-hotspots-layer';
+
+      var tappedCount = 0;
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var charmTitle = theme.itemLabels[idx] || ('Charm ' + (idx + 1));
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item universe-hotspot universe-hotspot-' + (idx + 1) + ' scene-item-' + (idx + 1);
+          btn.setAttribute('aria-label', charmTitle + ' — tap to reveal memory');
+          btn.innerHTML =
+            '<span class="universe-charm-glow" aria-hidden="true"></span>' +
+            '<canvas class="charm-sparkles-canvas" width="220" height="220" aria-hidden="true"></canvas>';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            if (!btn.classList.contains('is-glowing')) {
+              tappedCount = Math.min(3, tappedCount + 1);
+              bloomImg.style.opacity = (tappedCount / 3).toFixed(3);
+            }
+            btn.classList.add('is-glowing');
+            startCharmSparkles(btn);
+
+            if (sceneModalTitle) {
+              sceneModalTitle.textContent = charmTitle;
+            }
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            var itemPhoto = data.wishPhotos && data.wishPhotos[idx];
+            if (sceneModalPhotoWrap && sceneModalPhoto && itemPhoto) {
+              sceneModalPhoto.src = itemPhoto;
+              sceneModalPhotoWrap.hidden = false;
+            } else if (sceneModalPhotoWrap) {
+              sceneModalPhotoWrap.hidden = true;
+            }
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          layer.appendChild(btn);
+        })(i);
+      }
+
+      stageBox.appendChild(layer);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function triggerSecretSpark(cvs, isBurst) {
+      if (!cvs) return;
+      var c = cvs.getContext('2d');
+      if (!c) return;
+      var w = cvs.width;
+      var h = cvs.height;
+      var cx = w * 0.5;
+      var cy = h * 0.5;
+      var count = isBurst ? 46 : 22;
+      var pts = [];
+      for (var i = 0; i < count; i++) {
+        var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        var spd = (isBurst ? 3.5 : 2.2) + Math.random() * (isBurst ? 7.5 : 4.2);
+        pts.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: (isBurst ? 2.4 : 1.8) + Math.random() * (isBurst ? 3.6 : 2.4),
+          life: 1,
+          decay: isBurst ? 0.016 + Math.random() * 0.014 : 0.028 + Math.random() * 0.018,
+        });
+      }
+      var start = performance.now();
+      function tick(now) {
+        c.clearRect(0, 0, w, h);
+        var alive = false;
+        if (isBurst) {
+          var elapsed = (now - start) / 700;
+          if (elapsed < 1) {
+            var rad = 60 + elapsed * (w * 0.42);
+            var grad = c.createRadialGradient(cx, cy, 0, cx, cy, rad);
+            grad.addColorStop(0, 'rgba(255, 245, 206, ' + (0.68 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(0.5, 'rgba(255, 210, 118, ' + (0.36 * (1 - elapsed)).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(255, 210, 118, 0)');
+            c.fillStyle = grad;
+            c.fillRect(0, 0, w, h);
+          }
+        }
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j];
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.96;
+          p.vy *= 0.96;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = '#fff1c4';
+          c.shadowColor = 'rgba(255, 206, 108, 0.98)';
+          c.shadowBlur = isBurst ? 16 : 10;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (alive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        } else {
+          c.clearRect(0, 0, w, h);
+        }
+      }
+      if (!isReduced()) {
+        domeSparkleRafIds.push(requestAnimationFrame(tick));
+      }
+    }
+
+    function buildSecretLanguageScene() {
+      var stageBox = document.createElement('div');
+      stageBox.className = 'secret-stage-box';
+
+      var photoPaths = [
+        'images/themes/shake-1.jpg',
+        'images/themes/shake-2.jpg',
+        'images/themes/shake-3.jpg',
+      ];
+      var photoEls = [];
+      for (var p = 0; p < 3; p++) {
+        var img = document.createElement('img');
+        img.className = 'secret-stage-img' + (p === 0 ? ' is-visible' : '');
+        img.src = photoPaths[p];
+        img.alt = '';
+        img.setAttribute('aria-hidden', 'true');
+        stageBox.appendChild(img);
+        photoEls.push(img);
+      }
+
+      var sparkCvs = document.createElement('canvas');
+      sparkCvs.className = 'secret-spark-canvas';
+      sparkCvs.width = 1280;
+      sparkCvs.height = 720;
+      sparkCvs.setAttribute('aria-hidden', 'true');
+      stageBox.appendChild(sparkCvs);
+
+      var stepsBar = document.createElement('div');
+      stepsBar.className = 'secret-steps-bar';
+
+      var stepBtns = [];
+      var currentStep = 0;
+
+      function activateStep(idx) {
+        if (idx !== currentStep || collected[idx]) return;
+        activeIdx = idx;
+        lastBtn = stepBtns[idx];
+
+        for (var j = 0; j < photoEls.length; j++) {
+          photoEls[j].classList.toggle('is-visible', j === idx);
+        }
+        triggerSecretSpark(sparkCvs, false);
+
+        var stepTitle = theme.itemLabels[idx] || ('Step ' + (idx + 1));
+        if (sceneModalTitle) sceneModalTitle.textContent = stepTitle;
+        if (sceneModalMsg) {
+          sceneModalMsg.textContent =
+            data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+        }
+        if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+        setTimeout(function () {
+          if (sceneWishModal) sceneWishModal.hidden = false;
+          if (sceneModalClose) sceneModalClose.focus();
+        }, isReduced() ? 20 : 420);
+      }
+
+      var tapArea = document.createElement('button');
+      tapArea.type = 'button';
+      tapArea.className = 'secret-tap-area';
+      tapArea.setAttribute('aria-label', 'Tap to perform current handshake step');
+      tapArea.addEventListener('click', function () {
+        activateStep(currentStep);
+      });
+      stageBox.appendChild(tapArea);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var label = theme.itemLabels[idx];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'scene-item secret-step-btn scene-item-' + (idx + 1) + (idx === 0 ? ' is-current' : '');
+          btn.disabled = idx !== 0;
+          btn.innerHTML = '<span class="secret-step-num">' + (idx + 1) + '</span><span>' + label + '</span>';
+          btn.addEventListener('click', function () {
+            activateStep(idx);
+          });
+          stepsBar.appendChild(btn);
+          stepBtns.push(btn);
+        })(i);
+      }
+
+      stageBox._advanceSecretStep = function (completedIdx) {
+        var next = completedIdx + 1;
+        currentStep = next;
+        if (next < 3) {
+          for (var j = 0; j < photoEls.length; j++) {
+            photoEls[j].classList.toggle('is-visible', j === next);
+          }
+          if (stepBtns[next]) {
+            stepBtns[next].disabled = false;
+            stepBtns[next].classList.add('is-current');
+          }
+          if (scenePrompt) {
+            scenePrompt.textContent = 'Tap ' + theme.itemLabels[next] + ' next';
+          }
+        } else {
+          tapArea.disabled = true;
+        }
+      };
+
+      stageBox._triggerFinalBurst = function () {
+        stageBox.classList.add('is-golden-burst');
+        triggerSecretSpark(sparkCvs, true);
+      };
+
+      stageBox.appendChild(stepsBar);
+      sceneFlightArea.appendChild(stageBox);
+    }
+
+    function launchDiyaFireworks() {
+      var cvs = sceneFlightArea ? sceneFlightArea.querySelector('.diya-fireworks-canvas') : null;
+      if (!cvs || isReduced()) return;
+      var box = sceneFlightArea.getBoundingClientRect();
+      cvs.width = Math.max(1, Math.round(box.width));
+      cvs.height = Math.max(1, Math.round(box.height));
+      var c = cvs.getContext('2d');
+      if (!c) return;
+
+      var w = cvs.width;
+      var h = cvs.height;
+      var bursts = [
+        { cx: w * 0.28, cy: h * 0.22, delay: 0, colors: ['#ffd87a', '#ff9d3b', '#fff3cc'] },
+        { cx: w * 0.68, cy: h * 0.18, delay: 280, colors: ['#ffca62', '#ff6e7f', '#fff4d4'] },
+        { cx: w * 0.48, cy: h * 0.15, delay: 560, colors: ['#ffe596', '#ffaa48', '#ffffff'] },
+      ];
+      var particles = [];
+      for (var b = 0; b < bursts.length; b++) {
+        var br = bursts[b];
+        for (var i = 0; i < 34; i++) {
+          var ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.2;
+          var spd = 1.6 + Math.random() * 3.4;
+          particles.push({
+            x: br.cx,
+            y: br.cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 1.6 + Math.random() * 2.2,
+            color: br.colors[i % br.colors.length],
+            delay: br.delay,
+            life: 1,
+            decay: 0.014 + Math.random() * 0.01,
+          });
+        }
+      }
+
+      var start = performance.now();
+      function tick(now) {
+        var elapsed = now - start;
+        c.clearRect(0, 0, w, h);
+        var anyAlive = false;
+        for (var j = 0; j < particles.length; j++) {
+          var p = particles[j];
+          if (elapsed < p.delay) {
+            anyAlive = true;
+            continue;
+          }
+          if (p.life <= 0) continue;
+          anyAlive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          c.save();
+          c.globalAlpha = Math.max(0, p.life);
+          c.fillStyle = p.color;
+          c.shadowColor = p.color;
+          c.shadowBlur = 12;
+          c.beginPath();
+          c.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        if (anyAlive) {
+          domeSparkleRafIds.push(requestAnimationFrame(tick));
+        }
+      }
+      domeSparkleRafIds.push(requestAnimationFrame(tick));
+    }
+
+    function buildDiyaGlowScene() {
+      var fwCvs = document.createElement('canvas');
+      fwCvs.className = 'diya-fireworks-canvas';
+      fwCvs.setAttribute('aria-hidden', 'true');
+      sceneFlightArea.appendChild(fwCvs);
+
+      for (var i = 0; i < 3; i++) {
+        (function (idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scene-item scene-item-' + (idx + 1) + ' diya-btn';
+          btn.setAttribute('aria-label', theme.itemLabels[idx] + ' — tap to light');
+          btn.innerHTML =
+            '<span class="diya-warm-glow" aria-hidden="true"></span>' +
+            '<img class="diya-img-off" src="images/themes/diya-off-clear.png" alt="">' +
+            '<img class="diya-img-on" src="images/themes/diya-on-clear.png" alt="">';
+
+          btn.addEventListener('click', function () {
+            if (collected[idx]) return;
+            activeIdx = idx;
+            lastBtn = btn;
+            btn.classList.add('is-lit');
+
+            if (sceneModalTitle) sceneModalTitle.textContent = 'Festive Wish';
+            if (sceneModalMsg) {
+              sceneModalMsg.textContent =
+                data.wishes[idx] || (theme.defaultWishes && theme.defaultWishes[idx]) || DEFAULT_DATA.wishes[idx];
+            }
+            if (sceneModalPhotoWrap) sceneModalPhotoWrap.hidden = true;
+
+            setTimeout(function () {
+              if (sceneWishModal) sceneWishModal.hidden = false;
+              if (sceneModalClose) sceneModalClose.focus();
+            }, isReduced() ? 20 : 480);
+          });
+
+          sceneFlightArea.appendChild(btn);
+        })(i);
+      }
+    }
+
     function buildSceneItems() {
       if (!sceneFlightArea) return;
       stopBalloonLoop();
@@ -1671,6 +3144,21 @@
         return;
       }
 
+      if (data.themeId === 'our-little-universe') {
+        buildUniverseScene();
+        return;
+      }
+
+      if (data.themeId === 'our-secret-language') {
+        buildSecretLanguageScene();
+        return;
+      }
+
+      if (data.themeId === 'diya-glow') {
+        buildDiyaGlowScene();
+        return;
+      }
+
       if (data.themeId === 'written-in-the-stars') {
         var constellationCvs = document.createElement('canvas');
         constellationCvs.className = 'star-constellation-canvas';
@@ -1678,6 +3166,13 @@
         constellationCvs.height = 460;
         constellationCvs.setAttribute('aria-hidden', 'true');
         sceneFlightArea.appendChild(constellationCvs);
+      }
+
+      if (data.themeId === 'lanterns-of-love') {
+        var heartCvs = document.createElement('canvas');
+        heartCvs.className = 'lantern-heart-canvas';
+        heartCvs.setAttribute('aria-hidden', 'true');
+        sceneFlightArea.appendChild(heartCvs);
       }
 
       if (data.themeId === 'treasure-of-memories') {
@@ -1997,6 +3492,7 @@
             if (data.themeId === 'lanterns-of-love') {
               btn.disabled = true;
               btn.classList.add('is-rising');
+              moveLanternToHeart(btn, idx);
               setTimeout(function () {
                 if (data.themeId === 'written-in-the-stars') {
               // handled by default modal below
@@ -2221,8 +3717,21 @@
       if (itemBtn) {
         if (data.themeId === 'pieces-of-us') {
           itemBtn.classList.add('is-placed');
-        } else if (data.themeId === 'moments-under-glass' || data.themeId === 'pinky-promise') {
+        } else if (
+          data.themeId === 'moments-under-glass' ||
+          data.themeId === 'pinky-promise' ||
+          data.themeId === 'our-little-universe'
+        ) {
           itemBtn.classList.add('is-glowing');
+        } else if (data.themeId === 'diya-glow') {
+          itemBtn.classList.add('is-lit');
+        } else if (data.themeId === 'our-secret-language') {
+          itemBtn.classList.remove('is-current');
+          itemBtn.classList.add('is-collected');
+          var secretBox = sceneFlightArea ? sceneFlightArea.querySelector('.secret-stage-box') : null;
+          if (secretBox && secretBox._advanceSecretStep) {
+            secretBox._advanceSecretStep(idx);
+          }
         } else if (data.themeId !== 'paper-planes-of-dreams') {
           itemBtn.classList.add('is-collected');
         }
@@ -2274,6 +3783,12 @@
             scenePrompt.textContent = 'Two peas in a pod — forever friends!';
           } else if (data.themeId === 'pinky-promise') {
             scenePrompt.textContent = 'Three promises bound in golden light!';
+          } else if (data.themeId === 'our-little-universe') {
+            scenePrompt.textContent = 'Our little universe is in full bloom!';
+          } else if (data.themeId === 'our-secret-language') {
+            scenePrompt.textContent = 'Secret handshake complete!';
+          } else if (data.themeId === 'diya-glow') {
+            scenePrompt.textContent = 'All three diyas lit — happy festivities!';
           } else {
             scenePrompt.textContent = 'All wishes opened!';
           }
@@ -2284,6 +3799,8 @@
           if (data.themeId === 'balloon-of-wishes') {
             stopBalloonLoop();
             launchCelebrationBalloons();
+          } else if (data.themeId === 'lanterns-of-love') {
+            drawLanternHeart();
           } else if (data.themeId === 'pieces-of-us') {
             var board = sceneFlightArea ? sceneFlightArea.querySelector('.puzzle-board-stage') : null;
             if (board) board.classList.add('is-complete');
@@ -2303,11 +3820,20 @@
             if (podStage) podStage.classList.add('is-peas-glowing');
           } else if (data.themeId === 'pinky-promise') {
             drawGoldenPromiseThread();
+          } else if (data.themeId === 'our-secret-language') {
+            var secretStage = sceneFlightArea ? sceneFlightArea.querySelector('.secret-stage-box') : null;
+            if (secretStage && secretStage._triggerFinalBurst) {
+              secretStage._triggerFinalBurst();
+            }
+          } else if (data.themeId === 'diya-glow') {
+            launchDiyaFireworks();
           }
 
           var cardDelay = isReduced()
             ? 180
-            : data.themeId === 'balloon-of-wishes'
+            : data.themeId === 'lanterns-of-love'
+              ? 1750
+              : data.themeId === 'balloon-of-wishes'
               ? 1200
               : data.themeId === 'pieces-of-us'
                 ? 1500
@@ -2319,7 +3845,13 @@
                       ? 1400
                       : data.themeId === 'pinky-promise'
                         ? 1600
-                        : data.themeId === 'paper-planes-of-dreams'
+                        : data.themeId === 'our-little-universe'
+                          ? 1400
+                          : data.themeId === 'our-secret-language'
+                            ? 1400
+                            : data.themeId === 'diya-glow'
+                              ? 1700
+                          : data.themeId === 'paper-planes-of-dreams'
                           ? 650
                           : 600;
 
@@ -2365,9 +3897,6 @@
       }
       collected = [];
       for (var ri = 0; ri < itemCount; ri++) collected.push(false);
-      usedKeys = [false, false, false];
-      selectedKeyIdx = -1;
-      isUnlockingBox = false;
       activeIdx = -1;
       updateSceneCounter();
       if (scenePrompt) scenePrompt.textContent = theme.instruction;

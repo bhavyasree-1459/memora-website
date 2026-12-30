@@ -203,63 +203,49 @@
         textMuted: 'rgba(251, 243, 246, 0.84)',
         pattern: 'stars',
       },
+      {
+        id: 'our-little-universe',
+        name: 'Our Little Universe',
+        subtitle: 'Starlit tree · Three blooming charms',
+        bgTop: '#161b2e',
+        bgMid: '#0d111f',
+        bgBottom: '#060810',
+        glow: 'rgba(246, 208, 134, 0.36)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.44)',
+        textPrimary: '#f9f3fa',
+        textMuted: 'rgba(249, 243, 250, 0.84)',
+        pattern: 'stars',
+      },
+      {
+        id: 'our-secret-language',
+        name: 'Our Secret Language',
+        subtitle: 'Golden hour · Three handshake steps',
+        bgTop: '#332215',
+        bgMid: '#1f140c',
+        bgBottom: '#0d0805',
+        glow: 'rgba(248, 204, 126, 0.38)',
+        accent: '#f4cf8e',
+        accentSoft: 'rgba(244, 207, 142, 0.44)',
+        textPrimary: '#fdf4ea',
+        textMuted: 'rgba(253, 244, 234, 0.84)',
+        pattern: 'halo',
+      },
     ],
     Festival: [
       {
-        id: 'diya-ember',
-        name: 'Diya Ember',
-        subtitle: 'Rich saffron flame & dark bronze',
-        bgTop: '#3d1f0b',
-        bgMid: '#211005',
+        id: 'diya-glow',
+        name: 'Diya Glow',
+        subtitle: 'Festive courtyard · Three glowing diyas',
+        bgTop: '#3a1e0c',
+        bgMid: '#201006',
         bgBottom: '#0d0602',
-        glow: 'rgba(255, 178, 72, 0.38)',
+        glow: 'rgba(255, 184, 78, 0.38)',
         accent: '#f7c56e',
         accentSoft: 'rgba(247, 197, 110, 0.46)',
         textPrimary: '#fdf1df',
         textMuted: 'rgba(253, 241, 223, 0.84)',
         pattern: 'embers',
-      },
-      {
-        id: 'lantern-night',
-        name: 'Lantern Night',
-        subtitle: 'Deep twilight & floating lanterns',
-        bgTop: '#24182e',
-        bgMid: '#140d1a',
-        bgBottom: '#08050b',
-        glow: 'rgba(248, 182, 92, 0.34)',
-        accent: '#f5cb7c',
-        accentSoft: 'rgba(245, 203, 124, 0.44)',
-        textPrimary: '#faf2fc',
-        textMuted: 'rgba(250, 242, 252, 0.82)',
-        pattern: 'stars',
-      },
-      {
-        id: 'crimson-silk',
-        name: 'Crimson Silk',
-        subtitle: 'Festive vermilion & gold weave',
-        bgTop: '#3d1313',
-        bgMid: '#220909',
-        bgBottom: '#0e0404',
-        glow: 'rgba(242, 178, 92, 0.32)',
-        accent: '#f4ca7e',
-        accentSoft: 'rgba(244, 202, 126, 0.44)',
-        textPrimary: '#fcf0ee',
-        textMuted: 'rgba(252, 240, 238, 0.82)',
-        pattern: 'halo',
-      },
-      {
-        id: 'saffron-dusk',
-        name: 'Saffron Dusk',
-        subtitle: 'Marigold warmth & twilight sky',
-        bgTop: '#382210',
-        bgMid: '#1f1208',
-        bgBottom: '#0c0703',
-        glow: 'rgba(250, 196, 86, 0.36)',
-        accent: '#f6cd78',
-        accentSoft: 'rgba(246, 205, 120, 0.44)',
-        textPrimary: '#fdf4e4',
-        textMuted: 'rgba(253, 244, 228, 0.84)',
-        pattern: 'rays',
       },
     ],
   };
@@ -323,46 +309,97 @@
       state.themeId === 'gift-of-memories' ||
       state.themeId === 'sealed-with-pride' ||
       state.themeId === 'moments-under-glass' ||
-      state.themeId === 'two-peas-in-a-pod';
+      state.themeId === 'two-peas-in-a-pod' ||
+      state.themeId === 'our-little-universe';
     for (var i = 0; i < wishPhotoRows.length; i++) {
       wishPhotoRows[i].hidden = !show;
     }
     var isTwoStars = state.themeId === 'written-in-the-stars';
     if (state.occasion === 'Friendship') {
+      var isPeas = state.themeId === 'two-peas-in-a-pod';
       var isPinky = state.themeId === 'pinky-promise';
+      var isUniverse = state.themeId === 'our-little-universe';
+      var isSecret = state.themeId === 'our-secret-language';
       var pinkyOnlyFields = document.querySelectorAll('.pinky-only-field');
       var peaOnlyFields = document.querySelectorAll('.pea-only-field');
       for (var pi = 0; pi < pinkyOnlyFields.length; pi++) {
-        pinkyOnlyFields[pi].hidden = !isPinky;
+        pinkyOnlyFields[pi].hidden = isPeas;
       }
       for (var pe = 0; pe < peaOnlyFields.length; pe++) {
-        peaOnlyFields[pe].hidden = isPinky;
+        peaOnlyFields[pe].hidden = !isPeas;
       }
       var detailsHeading = document.getElementById('step-details-heading');
       if (detailsHeading) {
-        detailsHeading.textContent = isPinky ? '2. Personalise Your Promises' : '2. Personalise Your Pod';
+        detailsHeading.textContent = isSecret
+          ? '2. Personalise Your Secret Language'
+          : isUniverse
+            ? '2. Personalise Your Universe'
+            : isPinky
+              ? '2. Personalise Your Promises'
+              : '2. Personalise Your Pod';
       }
       var wishLabel1 = document.getElementById('wish-label-1');
       var wishLabel2 = document.getElementById('wish-label-2');
+      var wishLabel3 = document.getElementById('wish-label-3');
       if (wishLabel1) {
-        wishLabel1.textContent = isPinky ? 'Promise 1 — Never leave' : 'First Pea (Friend 1)';
+        wishLabel1.textContent = isSecret
+          ? 'Step 1 — Fist Bump'
+          : isUniverse
+            ? 'Charm 1 — Laughter'
+            : isPinky
+              ? 'Promise 1 — Never leave'
+              : 'First Pea (Friend 1)';
       }
       if (wishLabel2) {
-        wishLabel2.textContent = isPinky ? 'Promise 2 — Always support' : 'Second Pea (Friend 2)';
+        wishLabel2.textContent = isSecret
+          ? 'Step 2 — High Five'
+          : isUniverse
+            ? 'Charm 2 — Trust'
+            : isPinky
+              ? 'Promise 2 — Always support'
+              : 'Second Pea (Friend 2)';
       }
+      if (wishLabel3) {
+        wishLabel3.textContent = isSecret
+          ? 'Step 3 — Pinky Lock'
+          : isUniverse
+            ? 'Charm 3 — Memories'
+            : 'Promise 3 — Forever friends';
+      }
+      var photoLbl1 = document.getElementById('wish-photo-label-1');
+      var photoLbl2 = document.getElementById('wish-photo-label-2');
+      var photoLbl3 = document.getElementById('wish-photo-label-3');
+      if (photoLbl1) photoLbl1.textContent = isUniverse ? 'Laughter Photo (optional)' : 'Friend 1 Photo (optional)';
+      if (photoLbl2) photoLbl2.textContent = isUniverse ? 'Trust Photo (optional)' : 'Friend 2 Photo (optional)';
+      if (photoLbl3) photoLbl3.textContent = 'Memories Photo (optional)';
       if (wish1Input) {
-        wish1Input.placeholder = isPinky
-          ? 'Write your Never leave promise message...'
-          : "Friend 1's memory or message...";
+        wish1Input.placeholder = isSecret
+          ? 'Write an inside joke, memory or message for Fist Bump...'
+          : isUniverse
+            ? 'Write your Laughter message...'
+            : isPinky
+              ? 'Write your Never leave promise message...'
+              : "Friend 1's memory or message...";
       }
       if (wish2Input) {
-        wish2Input.placeholder = isPinky
-          ? 'Write your Always support promise message...'
-          : "Friend 2's memory or message...";
+        wish2Input.placeholder = isSecret
+          ? 'Write an inside joke, memory or message for High Five...'
+          : isUniverse
+            ? 'Write your Trust message...'
+            : isPinky
+              ? 'Write your Always support promise message...'
+              : "Friend 2's memory or message...";
       }
-      if (isPinky && nameInput) {
+      if (wish3Input) {
+        wish3Input.placeholder = isSecret
+          ? 'Write an inside joke, memory or message for Pinky Lock...'
+          : isUniverse
+            ? 'Write your Memories message...'
+            : 'Write your Forever friends promise message...';
+      }
+      if (!isPeas && nameInput) {
         state.name = nameInput.value;
-      } else if (!isPinky) {
+      } else if (isPeas) {
         var fn1 = friendName1Input ? friendName1Input.value.trim() : '';
         var fn2 = friendName2Input ? friendName2Input.value.trim() : '';
         state.name = fn1 && fn2 ? fn1 + ' & ' + fn2 : fn1 || fn2;
@@ -781,7 +818,10 @@
           theme.id === 'sealed-with-pride' ||
           theme.id === 'moments-under-glass' ||
           theme.id === 'two-peas-in-a-pod' ||
-          theme.id === 'pinky-promise'
+          theme.id === 'pinky-promise' ||
+          theme.id === 'our-little-universe' ||
+          theme.id === 'our-secret-language' ||
+          theme.id === 'diya-glow'
         ) {
           thumb = document.createElement('div');
           thumb.className = 'theme-thumb-media';
@@ -905,6 +945,15 @@
             thumb.appendChild(podEl);
           } else if (theme.id === 'pinky-promise') {
             bg.src = 'images/themes/promise-charms.jpg';
+            thumb.appendChild(bg);
+          } else if (theme.id === 'our-little-universe') {
+            bg.src = 'images/themes/friend-tree.jpg';
+            thumb.appendChild(bg);
+          } else if (theme.id === 'our-secret-language') {
+            bg.src = 'images/themes/shake-1.jpg';
+            thumb.appendChild(bg);
+          } else if (theme.id === 'diya-glow') {
+            bg.src = 'images/themes/diya-courtyard.jpg';
             thumb.appendChild(bg);
           }
 
@@ -1081,18 +1130,35 @@
       'No matter where life takes us, you will always feel like home.',
       'Two peas in a pod — grateful for every moment together.',
     ],
+    Festival: [
+      'May every corner of your home glow with warmth, peace, and quiet joy.',
+      'Wishing you bright moments, cherished laughter, and light that stays.',
+      'May this festive season bring new hope and lasting happiness.',
+    ],
   };
 
   if (previewSurpriseBtn) {
     previewSurpriseBtn.addEventListener('click', function () {
       var defWishes =
-        state.themeId === 'pinky-promise'
+        state.themeId === 'our-secret-language'
           ? [
-              'No matter how far life takes us, I will always be right here for you.',
-              'Through every high and low, you will always have me in your corner.',
-              'Some friendships are meant to last a lifetime — ours is one of them.',
+              'That unspoken look we share before we both burst out laughing.',
+              'Celebrating every win together — big or ridiculously small.',
+              'No matter how much time passes, our secret language never fades.',
             ]
-          : DEFAULT_WISHES_BY_OCCASION[state.occasion] || DEFAULT_WISHES_BY_OCCASION.Birthday;
+          : state.themeId === 'our-little-universe'
+          ? [
+              'For every inside joke and laugh that turned ordinary days into magic.',
+              'For always being the safe place I can turn to without hesitation.',
+              'For all the memories we have made — and the universe still ahead of us.',
+            ]
+          : state.themeId === 'pinky-promise'
+            ? [
+                'No matter how far life takes us, I will always be right here for you.',
+                'Through every high and low, you will always have me in your corner.',
+                'Some friendships are meant to last a lifetime — ours is one of them.',
+              ]
+            : DEFAULT_WISHES_BY_OCCASION[state.occasion] || DEFAULT_WISHES_BY_OCCASION.Birthday;
       var f1 = friendName1Input ? friendName1Input.value.trim() : '';
       var f2 = friendName2Input ? friendName2Input.value.trim() : '';
       var resolvedName =
