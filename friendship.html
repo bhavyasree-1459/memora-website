@@ -24,7 +24,7 @@
       <div class="create-intro">
         <p class="section-eyebrow">Friendship Studio</p>
         <h1 class="create-page-title">Celebrate the friends <span class="title-accent">who feel like home.</span></h1>
-        <p class="create-page-subtitle">Choose a theme, upload a favourite photo, and write your message. Your photo stays privately in your browser.</p>
+        <p class="create-page-subtitle">Add two names, optional photos, and two messages to fill your pod. Your photos stay privately in your browser.</p>
       </div>
 
       <div class="create-workspace">
@@ -35,15 +35,53 @@
           </section>
 
           <section class="studio-panel" aria-labelledby="step-details-heading">
-            <h2 id="step-details-heading" class="studio-panel-title">2. Personalise Your Greeting</h2>
+            <h2 id="step-details-heading" class="studio-panel-title">2. Personalise Your Pod</h2>
 
-            <div class="field-group">
-              <label for="recipient-name" class="field-label">Friend&rsquo;s Name</label>
-              <input id="recipient-name" class="field-input" type="text" maxlength="80" placeholder="e.g. Maya &amp; Friends" autocomplete="off">
+            <div class="field-group pinky-only-field" hidden>
+              <label for="recipient-name" class="field-label">Friend's Name</label>
+              <input id="recipient-name" class="field-input" type="text" maxlength="80" placeholder="e.g. Maya" autocomplete="off">
             </div>
 
             <div class="field-group">
-              <label for="photo-upload" class="field-label">Upload Photo <span class="field-hint">(stays in your browser)</span></label>
+              <span id="wish-label-1" class="field-label">First Pea (Friend 1)</span>
+              <div class="wish-item-group">
+                <input id="friend-name-1" class="field-input pea-only-field" type="text" maxlength="40" placeholder="First friend's name (e.g. Maya)" aria-label="First friend's name" autocomplete="off">
+                <div class="wish-photo-row">
+                  <label id="wish-photo-label-1" for="wish-photo-1" class="btn-secondary wish-photo-trigger">Friend 1 Photo (optional)</label>
+                  <input id="wish-photo-1" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-1" class="upload-file-name">No photo</span>
+                </div>
+                <textarea id="wish-1" class="field-textarea" rows="2" maxlength="200" placeholder="Friend 1's memory or message..." aria-label="First friend's message"></textarea>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span id="wish-label-2" class="field-label">Second Pea (Friend 2)</span>
+              <div class="wish-item-group">
+                <input id="friend-name-2" class="field-input pea-only-field" type="text" maxlength="40" placeholder="Second friend's name (e.g. Zara)" aria-label="Second friend's name" autocomplete="off">
+                <div class="wish-photo-row">
+                  <label id="wish-photo-label-2" for="wish-photo-2" class="btn-secondary wish-photo-trigger">Friend 2 Photo (optional)</label>
+                  <input id="wish-photo-2" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-2" class="upload-file-name">No photo</span>
+                </div>
+                <textarea id="wish-2" class="field-textarea" rows="2" maxlength="200" placeholder="Friend 2's memory or message..." aria-label="Second friend's message"></textarea>
+              </div>
+            </div>
+
+            <div class="field-group pinky-only-field" hidden>
+              <span id="wish-label-3" class="field-label">Promise 3 — Forever friends</span>
+              <div class="wish-item-group">
+                <div class="wish-photo-row">
+                  <label id="wish-photo-label-3" for="wish-photo-3" class="btn-secondary wish-photo-trigger">Memories Photo (optional)</label>
+                  <input id="wish-photo-3" class="sr-only-input" type="file" accept="image/*">
+                  <span id="wish-photo-name-3" class="upload-file-name">No photo</span>
+                </div>
+                <textarea id="wish-3" class="field-textarea" rows="2" maxlength="200" placeholder="Write your Forever friends promise message..." aria-label="Third charm message"></textarea>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="photo-upload" class="field-label">Final Card Photo <span class="field-hint">(optional · stays in your browser)</span></label>
               <div class="upload-row">
                 <label for="photo-upload" class="btn-secondary upload-trigger">Choose Photo</label>
                 <input id="photo-upload" class="sr-only-input" type="file" accept="image/*">
@@ -53,8 +91,8 @@
             </div>
 
             <div class="field-group">
-              <label for="greeting-message" class="field-label">Short Message</label>
-              <textarea id="greeting-message" class="field-textarea" rows="4" maxlength="280" placeholder="Write something warm they will always remember..."></textarea>
+              <label for="greeting-message" class="field-label">Final Card Message <span class="field-hint">(optional)</span></label>
+              <textarea id="greeting-message" class="field-textarea" rows="3" maxlength="280" placeholder="Write something warm they will always remember..."></textarea>
             </div>
           </section>
         </div>
@@ -63,13 +101,14 @@
           <div class="preview-card-shell">
             <div class="preview-header-row">
               <span class="preview-label">Live Preview</span>
-              <span id="preview-meta" class="preview-meta">Friendship · Twilight Spark</span>
+              <span id="preview-meta" class="preview-meta">Friendship · Two Peas in a Pod</span>
             </div>
             <div class="preview-canvas-wrap">
               <canvas id="greeting-canvas" width="1200" height="1500"></canvas>
             </div>
             <div class="preview-actions">
-              <button type="button" id="send-surprise-btn" class="btn-primary download-btn">Send Surprise</button>
+              <button type="button" id="preview-surprise-btn" class="btn-primary download-btn">Preview Surprise</button>
+              <button type="button" id="send-surprise-btn" class="btn-secondary preview-send-btn">Send Surprise</button>
               <button type="button" id="download-png-btn" class="btn-secondary download-secondary-btn">Download Image</button>
               <p id="share-status" class="share-status" aria-live="polite"></p>
             </div>
@@ -79,6 +118,8 @@
     </main>
   </div>
 
+  <script src="js/db.js"></script>
+  <script src="js/occasion-bgs.js"></script>
   <script src="js/create.js"></script>
 </body>
 </html>
